@@ -1,0 +1,14 @@
+---
+title: Contact
+toc: false
+---
+
+**Alexander Ullrich**  
+Department of Infectious Disease Epidemiology  
+Robert Koch Institute · Berlin, Germany
+
+For research enquiries, please use the [RKI website](https://www.rki.de/) and indicate my name and department.
+
+For questions about the Signal Detection Tool, [open an issue on GitHub](https://github.com/United4Surveillance/signal-detection-tool/issues). Please use synthetic examples and keep patient data out of public issues.
+
+[LinkedIn](https://www.linkedin.com/in/alexander-ullrich-620988256/) · [GitHub](https://github.com/evolutionv2) · [ORCID](https://orcid.org/0000-0002-4894-6124)

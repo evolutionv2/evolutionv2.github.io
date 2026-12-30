@@ -1,0 +1,12 @@
+---
+title: About me
+toc: false
+---
+
+I am Alexander Ullrich, a data scientist and team lead at the Robert Koch Institute in Berlin. I work in infectious disease epidemiology, with a focus on statistical surveillance and the software that supports it.
+
+An email saying that a threshold was crossed leaves a lot of work for its recipient. Which places contributed to the increase? Were reports delayed? Has the set of participating hospitals changed? I am interested in how much of that context we can build into the analysis itself.
+
+My work spans national notification data, emergency department surveillance and European collaborations on outbreak detection. I use R to make analyses reproducible and Shiny to make them accessible to colleagues.
+
+[Research projects](projects.qmd) · [Short CV](cv.qmd) · [Get in touch](contact.qmd)

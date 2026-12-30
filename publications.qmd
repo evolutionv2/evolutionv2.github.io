@@ -1,0 +1,8 @@
+---
+title: Publications
+toc-title: Year
+---
+
+Selected publications since 2018, including conference abstracts. See [my ORCID record](https://orcid.org/0000-0002-4894-6124) for author lists, preprints, German-language publications and earlier work.
+
+{{< include _papers.qmd >}}

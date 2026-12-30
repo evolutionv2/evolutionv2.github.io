@@ -1,0 +1,24 @@
+---
+title: Short CV
+toc: false
+---
+
+[Download a one-page CV (PDF)](alexander-ullrich.pdf)
+
+## Alexander Ullrich
+
+**Robert Koch Institute, Berlin** · Since April 2016  
+Data scientist in infectious disease epidemiology. Currently a team lead.
+
+### Areas of work
+
+- Early warning and statistical outbreak detection using infectious disease notifications.
+- Syndromic surveillance using routine emergency department data.
+- Collaborative nowcasting and short-term forecasting.
+- Research software development in R and Shiny.
+
+### Selected collaborations
+
+Signale, SUMO, DAKI-FWS and UNITED4Surveillance. Co-author of the Signal Detection Tool R package.
+
+[Projects](projects.qmd) · [Publications](publications.qmd) · [ORCID profile](https://orcid.org/0000-0002-4894-6124)

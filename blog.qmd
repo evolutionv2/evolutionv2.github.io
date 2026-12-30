@@ -1,0 +1,13 @@
+---
+title: Blog
+description: Notes on surveillance methods, data quality and working with R.
+toc: false
+listing:
+  contents: posts
+  sort: "date desc"
+  type: default
+  categories: true
+  feed: true
+---
+
+[Subscribe via RSS](blog.xml)

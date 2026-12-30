@@ -1,0 +1,21 @@
+---
+title: Talks & slides
+toc: false
+---
+
+## Choosing a signal threshold
+
+[Open the teaching slides](slides/signal.qmd){.btn .btn-primary}
+
+A short discussion of the Poisson and negative binomial limits for weekly counts. Use the arrow keys to advance.
+
+## Conference contributions
+
+Selected collaborative work from the 2024 European Journal of Public Health conference supplement, listed in [my ORCID record](https://orcid.org/0000-0002-4894-6124).
+
+- Collaborative development of open-source outbreak detection tools — needs, concept and implementation.
+- Signal detection and assessment supporting syndromic surveillance during UEFA EURO 2024.
+
+## Project presentation
+
+At the 2025 MONID conference in Berlin, **Ann Christin Vietor** presented our collaborative work on automated signal detection. [Read the project summary](https://united4surveillance.eu/presentation-of-the-signal-detection-tool-developed-within-united4surveillance-at-the-monid-conference-in-berlin-on-28th-february-2025/).

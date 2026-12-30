@@ -1,0 +1,55 @@
+---
+title: "Poisson or negative binomial? When 18 cases trigger an alarm"
+description: "With 10 cases expected, the 95th percentile can be 15 or 20. The difference comes from how much variation we allow around the baseline."
+date: 2026-12-23
+categories: [Signal detection, R, Methods]
+---
+
+This week we observed **18 cases**. The baseline model expected **10**. Should we investigate?
+
+In the [signal detection practical](../../tutorials.qmd), the first algorithm uses the 95th percentile of a Poisson distribution. With a mean of 10, that gives an upper limit of 15. The count of 18 triggers an alarm. Yet the same count can fall well within the usual range for a more variable series.
+
+## Hold the mean fixed
+
+A Poisson distribution with a mean of 10 also has a variance of 10. Suppose that after accounting for seasonality and trend, the conditional variance is closer to 30. The dispersion factor, φ, is then 30 / 10 = 3.
+
+We can match that variance with a negative binomial distribution. In R's parameterisation, the variance is μ + μ² / size. Setting it equal to φμ gives **size = μ / (φ − 1)**. Here, size is 5.
+
+![](threshold.svg){.threshold width=100% alt="Two count distributions with mean 10. A vertical line at 18 lies beyond the Poisson upper limit of 15 and below the negative binomial upper limit of 20."}
+
+The Signal Detection Tool flags counts **strictly above** the upper limit. For discrete counts, one case can decide the outcome.
+
+| Dispersion φ | Upper limit | First alarm | 18 cases |
+|:--|--:|--:|:--|
+| 1 (Poisson) | 15 | 16 | Alarm |
+| 1.5 | 17 | 18 | Alarm |
+| 2 | 18 | 19 | No alarm |
+| 3 | 20 | 21 | No alarm |
+| 4 | 22 | 23 | No alarm |
+
+## What changes in practice?
+
+Suppose the underlying baseline really is negative binomial with mean 10 and size 5. Even without an outbreak, **15.2%** of observations would exceed 15. Only **4.6%** would exceed 20. These are exact model probabilities rounded to one decimal place. The gap below the nominal 5% comes from the discrete steps between possible counts.
+
+The wider limit also has a cost. A real increase to 18 cases would pass without a flag. Before accepting a high dispersion estimate, I would check for missing seasonal patterns, batches of delayed reports and past outbreaks in the fitting period. Each can inflate the estimated variability.
+
+## Reproduce the comparison in R
+
+```r
+mu <- 10
+phi <- c(1, 1.5, 2, 3, 4)
+upper <- vapply(phi, function(d) {
+  if (d == 1) return(qpois(0.95, mu))
+  qnbinom(0.95, mu = mu, size = mu / (d - 1))
+}, numeric(1))
+
+data.frame(phi, upper, first_alarm = upper + 1, alarm = 18 > upper)
+round(100 * pnbinom(c(15, 20), mu = mu, size = 5,
+                    lower.tail = FALSE), 1)
+```
+
+## How this relates to the SDT
+
+The [SDT GLM implementation](https://github.com/United4Surveillance/signal-detection-tool/blob/main/R/glm_algorithm.R) fits a quasi-Poisson regression, reweights observations and estimates dispersion again, with a lower bound of 1. It uses a Poisson quantile at 1 and a negative binomial quantile above 1. The negative binomial distribution enters when calculating the threshold. The regression itself remains quasi-Poisson.
+
+This example isolates that final step. It treats the mean and dispersion as known and uses illustrative counts. For a real surveillance series, I would replay historical weeks using only the data available at the time, then compare how often each method flags quiet weeks and how early it detects documented outbreaks.

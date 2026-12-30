@@ -1,0 +1,52 @@
+project:
+  type: website
+  resources: [alexander-ullrich.pdf, images/mark.svg]
+  pre-render: Rscript R/build.R
+  render:
+    - "*.qmd"
+    - "posts/**/*.qmd"
+    - "slides/*.qmd"
+website:
+  title: Alexander Ullrich
+  site-url: https://evolutionv2.github.io
+  description: Public health surveillance, infectious disease epidemiology and open-source software.
+  navbar:
+    logo: images/mark.svg
+    left:
+      - index.qmd
+      - projects.qmd
+      - publications.qmd
+      - software.qmd
+      - blog.qmd
+      - text: Resources
+        menu:
+          - tutorials.qmd
+          - talks.qmd
+      - text: About
+        menu:
+          - about.qmd
+          - cv.qmd
+          - contact.qmd
+    right:
+      - icon: github
+        href: https://github.com/evolutionv2
+        aria-label: GitHub
+  page-footer:
+    left: "© Alexander Ullrich · Personal website"
+    right:
+      - contact.qmd
+      - legal.qmd
+      - text: ORCID
+        href: https://orcid.org/0000-0002-4894-6124
+format:
+  html:
+    theme:
+      light: [cosmo, styles.scss]
+      dark: [cosmo, dark.scss]
+    css: styles.css
+    html-math-method: mathml
+    toc: true
+    code-copy: true
+    lang: en
+    grid:
+      body-width: 820px

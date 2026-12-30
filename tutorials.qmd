@@ -1,0 +1,25 @@
+---
+title: Tutorials
+toc: false
+description: Hands-on materials from the UNITED4Surveillance outbreak detection training and the Signal Detection Tool documentation.
+---
+
+## Signal detection practical
+
+Start with the [Outbreak Detection practical](https://github.com/United4Surveillance/outbreak_detection_training/blob/main/practical.Rmd). Fit a baseline to historical counts, hold out the last observation and calculate a Poisson threshold. The later exercises extend the model and use the Signal Detection Tool to investigate a German outbreak.
+
+Download the [training repository](https://github.com/United4Surveillance/outbreak_detection_training) to keep the data and supporting R scripts together. Work through the blanks in the R Markdown file before consulting the [worked solutions](https://github.com/United4Surveillance/outbreak_detection_training/blob/main/practical_with_code_solutions.Rmd).
+
+## Signal Detection Tool tutorials
+
+The following links open the relevant sections of the official **SignalDetectionTool** vignette.
+
+1. [Run the Shiny app](https://united4surveillance.github.io/signal-detection-tool/articles/SignalDetectionTool.html#running-the-app) to explore the interface.
+2. [Prepare the data](https://united4surveillance.github.io/signal-detection-tool/articles/SignalDetectionTool.html#data) for a scripted analysis in R.
+3. [Apply signal detection](https://united4surveillance.github.io/signal-detection-tool/articles/SignalDetectionTool.html#applying-signal-detection) to a time series.
+4. [Create plots and tables](https://united4surveillance.github.io/signal-detection-tool/articles/SignalDetectionTool.html#create-visualisations-and-tables) to review signals.
+5. [Generate a report](https://united4surveillance.github.io/signal-detection-tool/articles/SignalDetectionTool.html#run-the-report) from the results.
+
+## Further reading
+
+[How does the threshold change when the counts are overdispersed?](posts/thresholds/index.qmd)

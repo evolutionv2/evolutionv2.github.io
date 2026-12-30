@@ -1,0 +1,26 @@
+---
+title: Software
+description: Open-source tools for working with infectious disease surveillance data.
+---
+
+## Signal Detection Tool {#sdt}
+
+**R package and Shiny application** · Co-author · UNITED4Surveillance
+
+The tool takes a surveillance time series from a CSV or Excel file through data checks, model configuration and signal review. Analysts can examine the observations alongside the detection threshold and generate a report. The Shiny interface makes this workflow accessible to colleagues who prefer to work without writing R code.
+
+[Source code and installation](https://github.com/United4Surveillance/signal-detection-tool){.btn .btn-primary}
+
+[The project behind the tool](projects.qmd#u4s)
+
+## Earlier Shiny prototypes
+
+These small experiments are shared as source code. Their dependencies and external services may have changed.
+
+### [Interactive epidemic curves](https://github.com/evolutionv2/shiny-epicurve)
+
+Explore the timing of cases in a line list using an interactive epidemic curve.
+
+### [SurvStat web service](https://github.com/evolutionv2/shiny-webservice)
+
+An example of connecting a Shiny interface to the RKI's SurvStat web service.

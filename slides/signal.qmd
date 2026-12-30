@@ -1,0 +1,29 @@
+---
+title: Choosing a signal threshold
+author: Alexander Ullrich
+format:
+  revealjs:
+    theme: white
+    slide-number: true
+---
+
+## Would you flag this week?
+
+10 cases expected. **18 observed.**
+
+How much variation would you expect in a quiet week?
+
+## Two 95th percentiles
+
+| Distribution | Mean | Variance | Upper limit |
+|:--|--:|--:|--:|
+| Poisson | 10 | 10 | 15 |
+| Negative binomial | 10 | 30 | 20 |
+
+18 crosses only the Poisson limit.
+
+## Before changing the limit
+
+Check for delayed reports, missed seasonality and past outbreaks in the baseline.
+
+[Worked example in R](../posts/thresholds/index.qmd)

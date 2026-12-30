@@ -1,0 +1,11 @@
+.quarto/
+_site/
+.Rproj.user/
+.Rhistory
+.RData
+.Renviron
+.DS_Store
+_quarto_internal_scss_error.scss
+
+/.quarto/
+**/*.quarto_ipynb

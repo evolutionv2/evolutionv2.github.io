@@ -1,0 +1,70 @@
+---
+title: Home
+title-block-banner: false
+body-classes: home-page
+pagetitle: Alexander Ullrich | Public health data science
+title-block-style: none
+listing:
+  id: latest
+  contents: posts
+  sort: "date desc"
+  max-items: 2
+  type: default
+page-layout: full
+toc: false
+---
+
+::::: {.columns .hero}
+::: {.column width="54%"}
+[Public health data science]{.eyebrow}
+
+# Alexander Ullrich
+
+At the Robert Koch Institute in Berlin, I develop statistical methods and open-source software to detect outbreaks and study patterns in emergency care.
+
+[Explore my research](projects.qmd){.btn .btn-primary} [View publications →](publications.qmd){.more}
+:::
+
+::: {.column width="46%"}
+![](images/signals.svg){width=100% alt="Illustration of simulated surveillance curves with one unusual peak highlighted."}
+:::
+:::::
+
+::: {.rowtitle}
+## Selected projects
+
+[All projects →](projects.qmd)
+:::
+
+::::: {.grid .features}
+::: {.g-col-12 .g-col-md-4}
+[01   /   Early warning]{.eyebrow}
+
+### [Signale](projects.qmd#signale)
+
+How can local health departments spot unusual clusters in routine infectious disease notifications?
+:::
+::: {.g-col-12 .g-col-md-4}
+[02   /   Syndromic surveillance]{.eyebrow}
+
+### [Emergency care](projects.qmd#sumo)
+
+What do changes in emergency department visits tell us about the health of a population?
+:::
+::: {.g-col-12 .g-col-md-4}
+[03   /   Open software]{.eyebrow}
+
+### [Signal Detection Tool](software.qmd#sdt)
+
+An R package and Shiny app for exploring surveillance data and reviewing statistical signals.
+:::
+:::::
+
+::: {.rowtitle}
+## From the blog
+
+[All posts →](blog.qmd)
+:::
+
+::: {#latest}
+:::

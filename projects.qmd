@@ -1,0 +1,36 @@
+---
+title: Research projects
+description: My work at the Robert Koch Institute connects routine health data, statistical methods and the people who investigate signals.
+---
+
+## Signale {#signale}
+
+A local rise in notifications may be hard to see in a national time series. The RKI's Signale early warning system screens infectious disease notifications for unusual patterns and presents the results to public health staff.
+
+The practical question behind my work on detection is how to give a reviewer enough context to act. A count, its expected range and the recent local history tell different parts of the story. A statistical flag starts the investigation.
+
+[RKI project overview in German](https://www.rki.de/DE/Themen/Infektionskrankheiten/Meldewesen/Signale/Ueber-Signale/ueber-das-signale-fruehwarnsystem.html) · [Research on supervised learning](https://doi.org/10.5210/ojphi.v11i1.9770)
+
+## Emergency department surveillance {#sumo}
+
+Emergency departments record symptoms and diagnoses as part of routine care. The German SUMO surveillance system brings these records together to track how patterns of attendance change over time.
+
+My research with colleagues includes the use of these data to monitor acute coronary syndrome, myocardial infarction and stroke. One challenge is separating changes in health from changes in who seeks care and which hospitals report.
+
+[SUMO at the RKI](https://www.rki.de/sumo) · [Registry study](https://doi.org/10.2196/66218)
+
+## UNITED4Surveillance {#u4s}
+
+How can public health institutes compare detection methods when they use different surveillance systems? In this European Joint Action I contributed to the development of the [Signal Detection Tool](software.qmd#sdt) with colleagues from several countries.
+
+The project pairs software development with research on the requirements and practical constraints of automated outbreak detection across the EU.
+
+[Work package 2](https://united4surveillance.eu/project/objectives/wp2-outbreak-detection/) · [Mixed methods study](https://doi.org/10.2196/96576) · [Training materials](tutorials.qmd)
+
+## DAKI-FWS {#daki}
+
+I contributed to DAKI-FWS, a German research collaboration on data and AI for early warning. The consortium investigated how information from different sectors could help anticipate crises and their consequences for the economy.
+
+From a surveillance perspective, an important question is how much warning a model actually gives when some of its inputs arrive late. That question also motivates my work on estimating recent trends from incomplete reports.
+
+[Project website in German](https://daki-fws.de/) · [Related research on nowcasting](https://doi.org/10.1371/journal.pcbi.1011394)
