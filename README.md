@@ -4,7 +4,7 @@ Open this folder in RStudio or Positron. Use R (tested with 4.5) and Quarto CLI 
 
 ## Preview
 
-From the project directory run `quarto preview` or `quarto render`. The latter builds docs/. A local web server is required for full search functionality. Edit the .qmd files, navigation in _quarto.yml, typography and colours in styles.scss and spacing in styles.css. R/build.R draws the decorative simulated curves and formats the bibliography. Do not edit _papers.qmd or images/signals.svg by hand.
+From the project directory run `quarto preview` or `quarto render`. The latter builds _site/. A local web server is required for full search functionality. Edit the .qmd files, navigation in _quarto.yml, typography and colours in styles.scss and spacing in styles.css. R/build.R draws the decorative simulated curves and formats the bibliography. Do not edit _papers.qmd or images/signals.svg by hand.
 
 ## Write a post
 
@@ -14,8 +14,9 @@ Run `Rscript R/new-post.R reporting-delay` in a terminal, or copy posts/threshol
 
 The checked-in CSV is a selection of ORCID journal-article records since 2018 with DOIs, including abstracts. To refresh, run `Rscript R/orcid.R` from the root. Review the CSV diff before committing, especially language, duplicates, titles, journal names and DOI choices. Manual CSV edits will be overwritten. Normal builds do not contact ORCID.
 
-## Publish on GitHub Pages
+## Review and publish
 
-GitHub Pages serves the committed docs/ directory on main. After editing any source, run `quarto render` from the project root and review the result. The post-render script writes docs/.nojekyll. Commit both your source changes and the generated docs/ files, then push to main. Changes to source files alone do not update the public site.
-
-Check the Pages deployment in [Actions](https://github.com/evolutionv2/evolutionv2.github.io/actions) and verify [the homepage](https://evolutionv2.github.io/). The legal notice and privacy information still need the site owner's review.
+1. Confirm the wording, personal details, blog example, project roles, short CV and slides. Complete legal.qmd and contact.qmd before publishing. Replace alexander-ullrich.pdf when editing the CV. To recreate it, print the rendered CV from a browser to A4 PDF, hiding the download link and navigation.
+2. Create the GitHub repository evolutionv2/evolutionv2.github.io. In Settings → Pages select GitHub Actions. If you choose a project repository instead, adjust website.site-url in _quarto.yml to include its path.
+3. Commit the source including .github/workflows/pages.yml and push to main. Each push publishes the rendered _site folder. The workflow can also be started in Actions. Check the first deployment, search, feed and download at https://evolutionv2.github.io/.
+4. The bundled preview is for local review. Only the project source belongs in the repository.
