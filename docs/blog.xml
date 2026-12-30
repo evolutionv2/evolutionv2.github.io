@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>Alexander Ullrich</title>
+<link>https://evolutionv2.github.io/blog.html</link>
+<atom:link href="https://evolutionv2.github.io/blog.xml" rel="self" type="application/rss+xml"/>
+<description>Notes on surveillance methods, data quality and working with R.</description>
+<generator>quarto-1.9.38</generator>
+<lastBuildDate>Tue, 22 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>Poisson or negative binomial? When 18 cases trigger an alarm</title>
+  <dc:creator>Alexander Ullrich</dc:creator>
+  <link>https://evolutionv2.github.io/posts/thresholds/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>This week we observed <strong>18 cases</strong>. The baseline model expected <strong>10</strong>. Should we investigate?</p>
+<p>In the <a href="../../tutorials.html">signal detection practical</a>, the first algorithm uses the 95th percentile of a Poisson distribution. With a mean of 10, that gives an upper limit of 15. The count of 18 triggers an alarm. Yet the same count can fall well within the usual range for a more variable series.</p>
+<section id="hold-the-mean-fixed" class="level2">
+<h2 class="anchored" data-anchor-id="hold-the-mean-fixed">Hold the mean fixed</h2>
+<p>A Poisson distribution with a mean of 10 also has a variance of 10. Suppose that after accounting for seasonality and trend, the conditional variance is closer to 30. The dispersion factor, φ, is then 30 / 10 = 3.</p>
+<p>We can match that variance with a negative binomial distribution. In R’s parameterisation, the variance is μ + μ² / size. Setting it equal to φμ gives <strong>size = μ / (φ − 1)</strong>. Here, size is 5.</p>
+<p><img src="https://evolutionv2.github.io/posts/thresholds/threshold.svg" class="threshold img-fluid" style="width:100.0%" alt="Two count distributions with mean 10. A vertical line at 18 lies beyond the Poisson upper limit of 15 and below the negative binomial upper limit of 20."></p>
+<p>The Signal Detection Tool flags counts <strong>strictly above</strong> the upper limit. For discrete counts, one case can decide the outcome.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Dispersion φ</th>
+<th style="text-align: right;">Upper limit</th>
+<th style="text-align: right;">First alarm</th>
+<th style="text-align: left;">18 cases</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1 (Poisson)</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: left;">Alarm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1.5</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: left;">Alarm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: left;">No alarm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: left;">No alarm</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: left;">No alarm</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-changes-in-practice" class="level2">
+<h2 class="anchored" data-anchor-id="what-changes-in-practice">What changes in practice?</h2>
+<p>Suppose the underlying baseline really is negative binomial with mean 10 and size 5. Even without an outbreak, <strong>15.2%</strong> of observations would exceed 15. Only <strong>4.6%</strong> would exceed 20. These are exact model probabilities rounded to one decimal place. The gap below the nominal 5% comes from the discrete steps between possible counts.</p>
+<p>The wider limit also has a cost. A real increase to 18 cases would pass without a flag. Before accepting a high dispersion estimate, I would check for missing seasonal patterns, batches of delayed reports and past outbreaks in the fitting period. Each can inflate the estimated variability.</p>
+</section>
+<section id="reproduce-the-comparison-in-r" class="level2">
+<h2 class="anchored" data-anchor-id="reproduce-the-comparison-in-r">Reproduce the comparison in R</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">mu <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span></span>
+<span id="cb1-2">phi <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1.5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>)</span>
+<span id="cb1-3">upper <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">vapply</span>(phi, <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(d) {</span>
+<span id="cb1-4">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (d <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">return</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">qpois</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.95</span>, mu))</span>
+<span id="cb1-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">qnbinom</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.95</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mu =</span> mu, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> mu <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (d <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))</span>
+<span id="cb1-6">}, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">numeric</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))</span>
+<span id="cb1-7"></span>
+<span id="cb1-8"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(phi, upper, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">first_alarm =</span> upper <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">alarm =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">18</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;</span> upper)</span>
+<span id="cb1-9"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pnbinom</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">15</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">20</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mu =</span> mu, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>,</span>
+<span id="cb1-10">                    <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">lower.tail =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)</span></code></pre></div></div>
+</section>
+<section id="how-this-relates-to-the-sdt" class="level2">
+<h2 class="anchored" data-anchor-id="how-this-relates-to-the-sdt">How this relates to the SDT</h2>
+<p>The <a href="https://github.com/United4Surveillance/signal-detection-tool/blob/main/R/glm_algorithm.R">SDT GLM implementation</a> fits a quasi-Poisson regression, reweights observations and estimates dispersion again, with a lower bound of 1. It uses a Poisson quantile at 1 and a negative binomial quantile above 1. The negative binomial distribution enters when calculating the threshold. The regression itself remains quasi-Poisson.</p>
+<p>This example isolates that final step. It treats the mean and dispersion as known and uses illustrative counts. For a real surveillance series, I would replay historical weeks using only the data available at the time, then compare how often each method flags quiet weeks and how early it detects documented outbreaks.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Signal detection</category>
+  <category>R</category>
+  <category>Methods</category>
+  <guid>https://evolutionv2.github.io/posts/thresholds/</guid>
+  <pubDate>Tue, 22 Dec 2026 23:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

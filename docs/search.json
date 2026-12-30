@@ -1,0 +1,303 @@
+[
+  {
+    "objectID": "tutorials.html",
+    "href": "tutorials.html",
+    "title": "Tutorials",
+    "section": "",
+    "text": "Start with the Outbreak Detection practical. Fit a baseline to historical counts, hold out the last observation and calculate a Poisson threshold. The later exercises extend the model and use the Signal Detection Tool to investigate a German outbreak.\nDownload the training repository to keep the data and supporting R scripts together. Work through the blanks in the R Markdown file before consulting the worked solutions."
+  },
+  {
+    "objectID": "tutorials.html#signal-detection-practical",
+    "href": "tutorials.html#signal-detection-practical",
+    "title": "Tutorials",
+    "section": "",
+    "text": "Start with the Outbreak Detection practical. Fit a baseline to historical counts, hold out the last observation and calculate a Poisson threshold. The later exercises extend the model and use the Signal Detection Tool to investigate a German outbreak.\nDownload the training repository to keep the data and supporting R scripts together. Work through the blanks in the R Markdown file before consulting the worked solutions."
+  },
+  {
+    "objectID": "tutorials.html#signal-detection-tool-tutorials",
+    "href": "tutorials.html#signal-detection-tool-tutorials",
+    "title": "Tutorials",
+    "section": "Signal Detection Tool tutorials",
+    "text": "Signal Detection Tool tutorials\nThe following links open the relevant sections of the official SignalDetectionTool vignette.\n\nRun the Shiny app to explore the interface.\nPrepare the data for a scripted analysis in R.\nApply signal detection to a time series.\nCreate plots and tables to review signals.\nGenerate a report from the results."
+  },
+  {
+    "objectID": "tutorials.html#further-reading",
+    "href": "tutorials.html#further-reading",
+    "title": "Tutorials",
+    "section": "Further reading",
+    "text": "Further reading\nHow does the threshold change when the counts are overdispersed?"
+  },
+  {
+    "objectID": "software.html",
+    "href": "software.html",
+    "title": "Software",
+    "section": "",
+    "text": "R package and Shiny application · Co-author · UNITED4Surveillance\nThe tool takes a surveillance time series from a CSV or Excel file through data checks, model configuration and signal review. Analysts can examine the observations alongside the detection threshold and generate a report. The Shiny interface makes this workflow accessible to colleagues who prefer to work without writing R code.\nSource code and installation\nThe project behind the tool"
+  },
+  {
+    "objectID": "software.html#sdt",
+    "href": "software.html#sdt",
+    "title": "Software",
+    "section": "",
+    "text": "R package and Shiny application · Co-author · UNITED4Surveillance\nThe tool takes a surveillance time series from a CSV or Excel file through data checks, model configuration and signal review. Analysts can examine the observations alongside the detection threshold and generate a report. The Shiny interface makes this workflow accessible to colleagues who prefer to work without writing R code.\nSource code and installation\nThe project behind the tool"
+  },
+  {
+    "objectID": "software.html#earlier-shiny-prototypes",
+    "href": "software.html#earlier-shiny-prototypes",
+    "title": "Software",
+    "section": "Earlier Shiny prototypes",
+    "text": "Earlier Shiny prototypes\nThese small experiments are shared as source code. Their dependencies and external services may have changed.\n\nInteractive epidemic curves\nExplore the timing of cases in a line list using an interactive epidemic curve.\n\n\nSurvStat web service\nAn example of connecting a Shiny interface to the RKI’s SurvStat web service."
+  },
+  {
+    "objectID": "publications.html",
+    "href": "publications.html",
+    "title": "Publications",
+    "section": "",
+    "text": "Selected publications since 2018, including conference abstracts. See my ORCID record for author lists, preprints, German-language publications and earlier work."
+  },
+  {
+    "objectID": "publications.html#section",
+    "href": "publications.html#section",
+    "title": "Publications",
+    "section": "2026",
+    "text": "2026\nRequirements and Implementation Challenges of Automated Outbreak Detection Systems in the European Union: Mixed Methods Study\nJMIR Public Health and Surveillance\nThe Open Syndrome Definition as a Machine-Readable Standard for Public Health: Design and Implementation Study\nJournal of Medical Internet Research"
+  },
+  {
+    "objectID": "publications.html#section-1",
+    "href": "publications.html#section-1",
+    "title": "Publications",
+    "section": "2025",
+    "text": "2025\nCharacteristics of pediatric SARS-CoV-2 healthcare-associated infection outbreaks in Germany, 2020–2023: a retrospective observational study\nEuropean Journal of Pediatrics\nAugmentation of wastewater-based epidemiology with machine learning to support global health surveillance\nNature Water\nEstablishing Syndromic Surveillance of Acute Coronary Syndrome, Myocardial Infarction, and Stroke: Registry Study Based on Routine Data From German Emergency Departments\nJMIR Public Health and Surveillance"
+  },
+  {
+    "objectID": "publications.html#section-2",
+    "href": "publications.html#section-2",
+    "title": "Publications",
+    "section": "2023",
+    "text": "2023\nCollaborative nowcasting of COVID-19 hospitalization incidences in Germany\nPLOS Computational Biology\nChanges in emergency department utilisation in Germany before and during different phases of the COVID-19 pandemic, using data from a national surveillance system up to June 2021\nBMC Public Health\nPredictive performance of multi-model ensemble forecasts of COVID-19 across European nations\neLife\nUnderstanding COVID-19 reporting behaviour to support political decision-making: a retrospective cross-sectional study of COVID-19 data reported to WHO\nBMJ Open"
+  },
+  {
+    "objectID": "publications.html#section-3",
+    "href": "publications.html#section-3",
+    "title": "Publications",
+    "section": "2022",
+    "text": "2022\nNational and subnational short-term forecasting of COVID-19 in Germany and Poland during early 2021\nCommunications Medicine\nSARS-CoV-2 Omicron variants BA.1 and BA.2 both show similarly reduced disease severity of COVID-19 compared to Delta, Germany, 2021 to 2022.\nEuro surveillance : bulletin Europeen sur les maladies transmissibles = European communicable disease bulletin\nImpact of COVID-19 immunisation on COVID-19 incidence, hospitalisations, and deaths by age group in Germany from December 2020 to October 2021\nVaccine"
+  },
+  {
+    "objectID": "publications.html#section-4",
+    "href": "publications.html#section-4",
+    "title": "Publications",
+    "section": "2021",
+    "text": "2021\nA pre-registered short-term forecasting study of COVID-19 in Germany and Poland during the second wave\nNature Communications\nImpact of the COVID-19 pandemic and associated non-pharmaceutical interventions on other notifiable infectious diseases in Germany: An analysis of national surveillance data during week 1–2016 – week 32–2020\nThe Lancet Regional Health - Europe"
+  },
+  {
+    "objectID": "publications.html#section-5",
+    "href": "publications.html#section-5",
+    "title": "Publications",
+    "section": "2020",
+    "text": "2020\nDisease severity of the first COVID-19 wave in Germany using reporting data from the national notification system\nRobert Koch Institute"
+  },
+  {
+    "objectID": "publications.html#section-6",
+    "href": "publications.html#section-6",
+    "title": "Publications",
+    "section": "2019",
+    "text": "2019\nA Bayesian Monte Carlo approach for predicting the spread of infectious diseases\nPLOS ONE\nDashboards as strategy to integrate multiple data streams for real time surveillance\nOnline Journal of Public Health Informatics\nSupervised Learning for Automated Infectious-Disease-Outbreak Detection\nOnline Journal of Public Health Informatics"
+  },
+  {
+    "objectID": "publications.html#section-7",
+    "href": "publications.html#section-7",
+    "title": "Publications",
+    "section": "2018",
+    "text": "2018\nSurveillance on speed: Being aware of infectious diseases in migrants mass accommodations - an easy and flexible toolkit for field application of syndromic surveillance, Germany, 2016 to 2017\nEurosurveillance"
+  },
+  {
+    "objectID": "posts/thresholds/index.html",
+    "href": "posts/thresholds/index.html",
+    "title": "Poisson or negative binomial? When 18 cases trigger an alarm",
+    "section": "",
+    "text": "This week we observed 18 cases. The baseline model expected 10. Should we investigate?\nIn the signal detection practical, the first algorithm uses the 95th percentile of a Poisson distribution. With a mean of 10, that gives an upper limit of 15. The count of 18 triggers an alarm. Yet the same count can fall well within the usual range for a more variable series."
+  },
+  {
+    "objectID": "posts/thresholds/index.html#hold-the-mean-fixed",
+    "href": "posts/thresholds/index.html#hold-the-mean-fixed",
+    "title": "Poisson or negative binomial? When 18 cases trigger an alarm",
+    "section": "Hold the mean fixed",
+    "text": "Hold the mean fixed\nA Poisson distribution with a mean of 10 also has a variance of 10. Suppose that after accounting for seasonality and trend, the conditional variance is closer to 30. The dispersion factor, φ, is then 30 / 10 = 3.\nWe can match that variance with a negative binomial distribution. In R’s parameterisation, the variance is μ + μ² / size. Setting it equal to φμ gives size = μ / (φ − 1). Here, size is 5.\n\nThe Signal Detection Tool flags counts strictly above the upper limit. For discrete counts, one case can decide the outcome.\n\n\n\nDispersion φ\nUpper limit\nFirst alarm\n18 cases\n\n\n\n\n1 (Poisson)\n15\n16\nAlarm\n\n\n1.5\n17\n18\nAlarm\n\n\n2\n18\n19\nNo alarm\n\n\n3\n20\n21\nNo alarm\n\n\n4\n22\n23\nNo alarm"
+  },
+  {
+    "objectID": "posts/thresholds/index.html#what-changes-in-practice",
+    "href": "posts/thresholds/index.html#what-changes-in-practice",
+    "title": "Poisson or negative binomial? When 18 cases trigger an alarm",
+    "section": "What changes in practice?",
+    "text": "What changes in practice?\nSuppose the underlying baseline really is negative binomial with mean 10 and size 5. Even without an outbreak, 15.2% of observations would exceed 15. Only 4.6% would exceed 20. These are exact model probabilities rounded to one decimal place. The gap below the nominal 5% comes from the discrete steps between possible counts.\nThe wider limit also has a cost. A real increase to 18 cases would pass without a flag. Before accepting a high dispersion estimate, I would check for missing seasonal patterns, batches of delayed reports and past outbreaks in the fitting period. Each can inflate the estimated variability."
+  },
+  {
+    "objectID": "posts/thresholds/index.html#reproduce-the-comparison-in-r",
+    "href": "posts/thresholds/index.html#reproduce-the-comparison-in-r",
+    "title": "Poisson or negative binomial? When 18 cases trigger an alarm",
+    "section": "Reproduce the comparison in R",
+    "text": "Reproduce the comparison in R\nmu &lt;- 10\nphi &lt;- c(1, 1.5, 2, 3, 4)\nupper &lt;- vapply(phi, function(d) {\n  if (d == 1) return(qpois(0.95, mu))\n  qnbinom(0.95, mu = mu, size = mu / (d - 1))\n}, numeric(1))\n\ndata.frame(phi, upper, first_alarm = upper + 1, alarm = 18 &gt; upper)\nround(100 * pnbinom(c(15, 20), mu = mu, size = 5,\n                    lower.tail = FALSE), 1)"
+  },
+  {
+    "objectID": "posts/thresholds/index.html#how-this-relates-to-the-sdt",
+    "href": "posts/thresholds/index.html#how-this-relates-to-the-sdt",
+    "title": "Poisson or negative binomial? When 18 cases trigger an alarm",
+    "section": "How this relates to the SDT",
+    "text": "How this relates to the SDT\nThe SDT GLM implementation fits a quasi-Poisson regression, reweights observations and estimates dispersion again, with a lower bound of 1. It uses a Poisson quantile at 1 and a negative binomial quantile above 1. The negative binomial distribution enters when calculating the threshold. The regression itself remains quasi-Poisson.\nThis example isolates that final step. It treats the mean and dispersion as known and uses illustrative counts. For a real surveillance series, I would replay historical weeks using only the data available at the time, then compare how often each method flags quiet weeks and how early it detects documented outbreaks."
+  },
+  {
+    "objectID": "index.html#selected-projects",
+    "href": "index.html#selected-projects",
+    "title": "Home",
+    "section": "Selected projects",
+    "text": "Selected projects\nAll projects →"
+  },
+  {
+    "objectID": "index.html#from-the-blog",
+    "href": "index.html#from-the-blog",
+    "title": "Home",
+    "section": "From the blog",
+    "text": "From the blog\nAll posts →"
+  },
+  {
+    "objectID": "contact.html",
+    "href": "contact.html",
+    "title": "Contact",
+    "section": "",
+    "text": "Alexander Ullrich\nDepartment of Infectious Disease Epidemiology\nRobert Koch Institute · Berlin, Germany\nFor research enquiries, please use the RKI website and indicate my name and department.\nFor questions about the Signal Detection Tool, open an issue on GitHub. Please use synthetic examples and keep patient data out of public issues.\nLinkedIn · GitHub · ORCID"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About me",
+    "section": "",
+    "text": "I am Alexander Ullrich, a data scientist and team lead at the Robert Koch Institute in Berlin. I work in infectious disease epidemiology, with a focus on statistical surveillance and the software that supports it.\nAn email saying that a threshold was crossed leaves a lot of work for its recipient. Which places contributed to the increase? Were reports delayed? Has the set of participating hospitals changed? I am interested in how much of that context we can build into the analysis itself.\nMy work spans national notification data, emergency department surveillance and European collaborations on outbreak detection. I use R to make analyses reproducible and Shiny to make them accessible to colleagues.\nResearch projects · Short CV · Get in touch"
+  },
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Blog",
+    "section": "",
+    "text": "Subscribe via RSS\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nPoisson or negative binomial? When 18 cases trigger an alarm\n\n\n\nSignal detection\n\nR\n\nMethods\n\n\n\nWith 10 cases expected, the 95th percentile can be 15 or 20. The difference comes from how much variation we allow around the baseline.\n\n\n\n\n\nDec 23, 2026\n\n\nAlexander Ullrich\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "cv.html",
+    "href": "cv.html",
+    "title": "Short CV",
+    "section": "",
+    "text": "Download a one-page CV (PDF)"
+  },
+  {
+    "objectID": "cv.html#alexander-ullrich",
+    "href": "cv.html#alexander-ullrich",
+    "title": "Short CV",
+    "section": "Alexander Ullrich",
+    "text": "Alexander Ullrich\nRobert Koch Institute, Berlin · Since April 2016\nData scientist in infectious disease epidemiology. Currently a team lead.\n\nAreas of work\n\nEarly warning and statistical outbreak detection using infectious disease notifications.\nSyndromic surveillance using routine emergency department data.\nCollaborative nowcasting and short-term forecasting.\nResearch software development in R and Shiny.\n\n\n\nSelected collaborations\nSignale, SUMO, DAKI-FWS and UNITED4Surveillance. Co-author of the Signal Detection Tool R package.\nProjects · Publications · ORCID profile"
+  },
+  {
+    "objectID": "legal.html",
+    "href": "legal.html",
+    "title": "Legal & privacy",
+    "section": "",
+    "text": "Warning\n\n\n\nThis preview is awaiting the site owner’s legal notice and final privacy information."
+  },
+  {
+    "objectID": "legal.html#editorial-responsibility",
+    "href": "legal.html#editorial-responsibility",
+    "title": "Legal & privacy",
+    "section": "Editorial responsibility",
+    "text": "Editorial responsibility\nAlexander Ullrich. This personal website presents my own work and views. Official communications from the Robert Koch Institute are available on its website."
+  },
+  {
+    "objectID": "legal.html#privacy",
+    "href": "legal.html#privacy",
+    "title": "Legal & privacy",
+    "section": "Privacy",
+    "text": "Privacy\nThe site is designed for static hosting on GitHub Pages. It includes no custom analytics, advertising, comment forms or externally hosted fonts. Search runs in your browser. External links lead to sites with their own privacy policies.\nGitHub Privacy Statement"
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Research projects",
+    "section": "",
+    "text": "A local rise in notifications may be hard to see in a national time series. The RKI’s Signale early warning system screens infectious disease notifications for unusual patterns and presents the results to public health staff.\nThe practical question behind my work on detection is how to give a reviewer enough context to act. A count, its expected range and the recent local history tell different parts of the story. A statistical flag starts the investigation.\nRKI project overview in German · Research on supervised learning"
+  },
+  {
+    "objectID": "projects.html#signale",
+    "href": "projects.html#signale",
+    "title": "Research projects",
+    "section": "",
+    "text": "A local rise in notifications may be hard to see in a national time series. The RKI’s Signale early warning system screens infectious disease notifications for unusual patterns and presents the results to public health staff.\nThe practical question behind my work on detection is how to give a reviewer enough context to act. A count, its expected range and the recent local history tell different parts of the story. A statistical flag starts the investigation.\nRKI project overview in German · Research on supervised learning"
+  },
+  {
+    "objectID": "projects.html#sumo",
+    "href": "projects.html#sumo",
+    "title": "Research projects",
+    "section": "Emergency department surveillance",
+    "text": "Emergency department surveillance\nEmergency departments record symptoms and diagnoses as part of routine care. The German SUMO surveillance system brings these records together to track how patterns of attendance change over time.\nMy research with colleagues includes the use of these data to monitor acute coronary syndrome, myocardial infarction and stroke. One challenge is separating changes in health from changes in who seeks care and which hospitals report.\nSUMO at the RKI · Registry study"
+  },
+  {
+    "objectID": "projects.html#u4s",
+    "href": "projects.html#u4s",
+    "title": "Research projects",
+    "section": "UNITED4Surveillance",
+    "text": "UNITED4Surveillance\nHow can public health institutes compare detection methods when they use different surveillance systems? In this European Joint Action I contributed to the development of the Signal Detection Tool with colleagues from several countries.\nThe project pairs software development with research on the requirements and practical constraints of automated outbreak detection across the EU.\nWork package 2 · Mixed methods study · Training materials"
+  },
+  {
+    "objectID": "projects.html#daki",
+    "href": "projects.html#daki",
+    "title": "Research projects",
+    "section": "DAKI-FWS",
+    "text": "DAKI-FWS\nI contributed to DAKI-FWS, a German research collaboration on data and AI for early warning. The consortium investigated how information from different sectors could help anticipate crises and their consequences for the economy.\nFrom a surveillance perspective, an important question is how much warning a model actually gives when some of its inputs arrive late. That question also motivates my work on estimating recent trends from incomplete reports.\nProject website in German · Related research on nowcasting"
+  },
+  {
+    "objectID": "slides/signal.html#would-you-flag-this-week",
+    "href": "slides/signal.html#would-you-flag-this-week",
+    "title": "Choosing a signal threshold",
+    "section": "Would you flag this week?",
+    "text": "Would you flag this week?\n10 cases expected. 18 observed.\nHow much variation would you expect in a quiet week?"
+  },
+  {
+    "objectID": "slides/signal.html#two-95th-percentiles",
+    "href": "slides/signal.html#two-95th-percentiles",
+    "title": "Choosing a signal threshold",
+    "section": "Two 95th percentiles",
+    "text": "Two 95th percentiles\n\n\n\nDistribution\nMean\nVariance\nUpper limit\n\n\n\n\nPoisson\n10\n10\n15\n\n\nNegative binomial\n10\n30\n20\n\n\n\n18 crosses only the Poisson limit."
+  },
+  {
+    "objectID": "slides/signal.html#before-changing-the-limit",
+    "href": "slides/signal.html#before-changing-the-limit",
+    "title": "Choosing a signal threshold",
+    "section": "Before changing the limit",
+    "text": "Before changing the limit\nCheck for delayed reports, missed seasonality and past outbreaks in the baseline.\nWorked example in R"
+  },
+  {
+    "objectID": "talks.html",
+    "href": "talks.html",
+    "title": "Talks & slides",
+    "section": "",
+    "text": "Open the teaching slides\nA short discussion of the Poisson and negative binomial limits for weekly counts. Use the arrow keys to advance."
+  },
+  {
+    "objectID": "talks.html#choosing-a-signal-threshold",
+    "href": "talks.html#choosing-a-signal-threshold",
+    "title": "Talks & slides",
+    "section": "",
+    "text": "Open the teaching slides\nA short discussion of the Poisson and negative binomial limits for weekly counts. Use the arrow keys to advance."
+  },
+  {
+    "objectID": "talks.html#conference-contributions",
+    "href": "talks.html#conference-contributions",
+    "title": "Talks & slides",
+    "section": "Conference contributions",
+    "text": "Conference contributions\nSelected collaborative work from the 2024 European Journal of Public Health conference supplement, listed in my ORCID record.\n\nCollaborative development of open-source outbreak detection tools — needs, concept and implementation.\nSignal detection and assessment supporting syndromic surveillance during UEFA EURO 2024."
+  },
+  {
+    "objectID": "talks.html#project-presentation",
+    "href": "talks.html#project-presentation",
+    "title": "Talks & slides",
+    "section": "Project presentation",
+    "text": "Project presentation\nAt the 2025 MONID conference in Berlin, Ann Christin Vietor presented our collaborative work on automated signal detection. Read the project summary."
+  }
+]

@@ -1,7 +1,9 @@
 project:
   type: website
+  output-dir: docs
   resources: [alexander-ullrich.pdf, images/mark.svg]
   pre-render: Rscript R/build.R
+  post-render: Rscript R/after-render.R
   render:
     - "*.qmd"
     - "posts/**/*.qmd"
