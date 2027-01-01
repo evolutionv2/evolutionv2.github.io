@@ -1,0 +1,130 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Farrington Flexible • Regression, trend and alerts</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192945;background:#faf9f3;font:18px/1.48 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:36px 20px}h1,h2{letter-spacing:-.045em;line-height:1.08;margin:16px 0}h1{font-size:clamp(42px,8vw,72px)}h2{font-size:clamp(29px,5vw,41px)}small,b,button{font-weight:750}small{font-size:13px;letter-spacing:1.6px;color:#086962}em{font-style:normal;background:linear-gradient(transparent 62%,#ffe279 62%)}section,header{padding:27px 0;border-bottom:2px dashed #c9cbd0}header{padding-top:0}svg{display:block;width:100%;margin:16px 0;overflow:visible}svg text{font:650 16px system-ui;fill:#192945}figure{margin:20px 0;padding:14px;background:white;border:2px solid;border-radius:20px;box-shadow:4px 5px #192945}button{font-size:16px;background:white;color:inherit;border:2px solid;border-radius:22px;padding:8px 15px;cursor:pointer}button[aria-pressed=true]{background:#192945;color:white;border-color:#192945}label{display:flex;align-items:center;gap:12px;font-weight:700;flex-wrap:wrap}input{flex:1;min-width:110px;accent-color:#b82b49}aside{background:#d7f4ec;padding:14px 18px;border-radius:12px;font-weight:650}summary{cursor:pointer;font-weight:700}details,footer,figcaption{font-size:16px;margin:17px 0}a{color:#086962}code{overflow-wrap:anywhere}p{margin:13px 0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#answer{margin-top:16px} @media(max-width:550px){body{font-size:17px}figure{padding:9px}svg text{font-size:21px}main{padding:22px 15px}button{font-size:14px;padding:8px 11px}}
+</style>
+<style>
+html{font-size:17px;--paper:#fff;--ink:#131313;--text:#171717;--line:#c8c8c8}
+html.dark{--paper:#101010;--ink:#f2f2f2;--text:#eee;--line:#484848}
+body{background:var(--paper);color:var(--text);font:1rem/1.65 "Segoe UI","Helvetica Neue",Arial,sans-serif}
+.site-return{padding:17px 0;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.site-return a,footer a,details a{color:inherit;text-underline-offset:4px}
+.site-return a{font-size:.94rem;font-weight:550;text-decoration:none}
+.site-return a:hover{text-decoration:underline}
+main{padding-top:0}
+main :is(h1,h2,h3):not(figure *, .box *, article *){font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;color:var(--ink);line-height:1.13;overflow-wrap:anywhere}
+main h1{font-size:clamp(2.45rem,5vw,3.8rem)}
+main h2{font-size:2rem}
+main :is(h1,h2) :is(mark,em,span){background:none;color:inherit;padding:0}
+main>header>small,main>small,section>small,main>header:not(:has(h1)){font:bold .75rem/1.3 monospace;text-transform:uppercase;letter-spacing:.105em;color:var(--ink)}
+main>header,main>section{border-color:var(--line);border-width:1px}
+main>header:has(h1),main>header:has(h1)~section{border-bottom-style:solid}
+figure,.box,article{font:18px/1.48 system-ui,sans-serif;color:#192945}
+aside,.eq,.tag,#read,.formulas,mark{color:#192945}
+.dark main>details{background:var(--paper);color:var(--text)}
+.dark main>details a{color:var(--ink)}
+.dark :is(p,div) em:not(figure *,aside *){background:#ffe485;color:#171717}
+@media(max-width:550px){figure,.box,article{font-size:17px}main h1{font-size:clamp(2rem,10vw,2.45rem)}}
+</style>
+<script>try{document.documentElement.classList.toggle('dark',localStorage.getItem('quarto-color-scheme')==='alternate')}catch{}</script>
+<main><div class="site-return"><a href="../tutorials.html">← Back to Tutorials</a></div><header><small>FARRINGTON FLEXIBLE &nbsp; / &nbsp; OUTBREAK DETECTION</small>
+<h1>What does <em>regression</em> predict?</h1>
+<p>Farrington Flexible uses <b>regression</b> to estimate how many cases we’d expect this week if there were no outbreak. It fits a pattern to past counts, then extends that pattern to this week.</p>
+<p>Let’s take the same calendar week in five consecutive years. The counts were <b>4, 6, 5, 8 and 8</b>. They dip in year three, but overall they’re rising. That long-term direction is the <b>trend</b>.</p>
+<figure><div class=row><button id=flat>No trend</button><button id=slope>With trend</button></div>
+<svg id=trendPlot viewBox="0 0 640 286" role=img aria-label="Five observed counts and the fitted expectation for this week"></svg>
+<figcaption id=trendNote aria-live=polite></figcaption></figure>
+<p><b>Try switching the trend off.</b> The dots stay put. Only the model’s assumption about how the average changes over time has changed.</p>
+<aside>Trend asks whether the usual count is rising or falling over the years. Seasonality asks whether it regularly rises and falls <em>within</em> each year.</aside>
+<details><summary>How does the regression calculate the trend?</summary><p>For this single calendar week, the model is <b>log(μ) = a + bt</b>. Here μ is the expected count and t is the number of years since the first observation. Without a trend, b is zero. With a trend, each year multiplies the expected count by exp(b).</p><p>Fitting these five counts with a log-link quasi-Poisson regression gives b ≈ 0.163. That’s about 18% growth per year. The dotted segment projects the fitted mean one year ahead. This simplified example shows both fits without applying the algorithm’s trend selection or reweighting.</p></details>
+</header><section><small>THE ALERT QUESTION</small><h2>Is <em>21 cases</em> a lot?</h2>
+<p>For the rest of the example, let’s round the trend prediction to <b>10 cases</b>. We observe <b>21</b>. More than double! Should we raise an alert?</p>
+<figure><svg id=hook viewBox="0 0 640 181" role=img aria-label="21 exceeds the quiet series threshold of 18 but falls below the variable series threshold of 23"></svg>
+<b>Same count. Same average. Different decisions.</b> The difference is how much counts usually bounce around.</figure>
+<p>Let’s work backwards. Where did those two cutoffs come from?</p></section>
+<section><small>01 &nbsp; / &nbsp; PICK THE COMPARISON</small><h2>Which weeks are fair game?</h2>
+<p>Imagine cases peak every winter. Comparing a winter week with the whole year would make a perfectly ordinary winter look suspicious.</p>
+<figure><svg id=history viewBox="0 0 640 218" role=img aria-label="Five historical years with matching seasonal windows highlighted and a gap before the target week"></svg>
+<div class=row><button id=narrow>Matching weeks only</button><button id=wide>Use seasonal groups</button></div><figcaption id=explain aria-live=polite></figcaption></figure>
+<p>Leave a gap before this week. Otherwise, a slowly growing outbreak could raise our estimate of “usual” before we even test for it.</p>
+<details><summary>How the calendar works in R</summary>Here we use five prior years (<code>b = 5</code>) and a window of ±3 weeks (<code>w = 3</code>). With <code>noPeriods = 1</code>, that gives 35 matching weeks with complete data. With 10 periods, the other weeks between windows are grouped into nine further seasonal categories. We exclude the previous 26 weeks. The diagram simplifies each year to 52 weeks.</details></section>
+<section><small>02 &nbsp; / &nbsp; FIT THE BASELINE</small><h2>What would we expect this week?</h2>
+<p>A regression model gives each seasonal group its own usual level. It can also account for a long-term trend. But look at that one giant spike…</p>
+<figure><svg id=fit viewBox="0 0 640 239" role=img aria-label="Ten counts in one seasonal group with a single high value of 40"></svg>
+<button id=weight>Give the spike less weight</button><figcaption id=effect aria-live=polite></figcaption></figure>
+<p>Farrington Flexible fits the model, checks which counts are unusually high for their fitted values, then fits again with those weeks carrying less weight. It re-estimates the variability too.</p>
+<aside>A spike of 40 might be ordinary in a busy season. What matters is how surprising it is <em>for that week</em>.</aside>
+<details><summary>Show the model and the arithmetic</summary><p>The quasi-Poisson model uses <b>log(μₜ) = β₀ + β₁t + γₛ₍ₜ₎</b>. Here μₜ is the expected count, β₁ is an optional trend on the log scale, and γ is the seasonal effect. The trend can be dropped and the model refitted.</p><p>The toy plot isolates one group without trend. Nine ordinary weeks sum to 90. Giving the week with 40 cases a demonstration weight of 0.1 changes the mean from 130/10 to 94/9.1. The actual algorithm derives weights from standardized Anscombe residuals, using a configurable cutoff such as 2.58.</p></details></section>
+<section><small>03 &nbsp; / &nbsp; SET THE UPPER LIMIT</small><h2>How much wiggle room?</h2>
+<p>Back to our example. Suppose the fitted mean is <b>10</b>. The model also estimates a dispersion factor, <b>φ</b>. Turn it up and watch the right tail spread out.</p>
+<figure><div class=row id=choices><b>φ</b><button>1</button><button>1.5</button><button>2</button><button>3</button></div>
+<svg id=dist viewBox="0 0 640 275" role=img aria-label="Probability of each weekly count with a marked 99th percentile"></svg>
+<label>Cases <input type=range min=0 max=35 value=21 id=cases><output id=num>21</output></label>
+<aside id=answer aria-live=polite></aside><figcaption id=tail></figcaption></figure>
+<p>Each bar shows the probability of one possible count under the baseline. The cutoff is the first count that puts at least 99% of the probability at or below it. Only counts <b>strictly above</b> it enter the red tail.</p>
+<p><b>Try it.</b> Set φ to 2. Move the count from 23 to 24. That single extra case crosses the line.</p>
+<details><summary>Why a negative binomial distribution?</summary><p>The fitted variance is φμ. A quasi-Poisson model gives us a mean and variance, but we need a full distribution to compute a percentile. The <code>nbPlugin</code> option plugs these estimates into a negative binomial with size μ/(φ − 1) and success probability 1/φ. At φ = 1 we use the Poisson limit.</p><p>We use α = 0.01 and treat fitted parameters as fixed. The R function also offers other methods, including its default <code>delta</code>. A 1% nominal tail does not guarantee a 1% real-world false alarm rate.</p></details></section>
+<section><small>04 &nbsp; / &nbsp; INTERPRET THE SIGNAL</small><h2>So, is 21 a lot?</h2>
+<p>For the quiet series, <b>21 beats 18</b>. For the noisier series, <b>21 falls short of 23</b>. A doubling rule would have treated both weeks alike.</p>
+<p>The R function also checks for sparse data. By default, it suppresses an alert if the last four weeks, including this one, total fewer than five cases. Our example assumes this check passes.</p>
+<aside>An alert is a reason to investigate. Check for delayed reports, changes in testing and links between cases. Then move forward one week and repeat the calculation.</aside></section>
+<footer>Illustrative counts and assumed model outputs. The interactive probabilities and cutoffs are calculated from the displayed parameters. The calendar and weighting diagrams teach separate steps.<p><a href="https://surveillance.r-forge.r-project.org/pkgdown/reference/farringtonFlexible.html">R surveillance documentation</a> · <a href="https://doi.org/10.1002/sim.5595">Noufaily et al., Statistics in Medicine</a></p></footer></main>
+<script>
+const $=s=>document.getElementById(s),ink='#192945',green='#087e75',red='#bf2949',gold='#ffdf69',gray='#cbd3df',
+line=(x,y,u,v,c=ink,w=2,d='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`,
+txt=(x,y,t,c=ink,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c}">${t}</text>`,
+dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,
+rect=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}"/>`,
+press=(e,v)=>e.setAttribute('aria-pressed',v)
+function trend(on){
+const X=i=>73+98*i,Y=v=>239-16*v,M=i=>on?4.35707344*Math.exp(.16314254*i):6.2
+let s=txt(10,22,'Cases',ink,'start')+dot(206,16,7,ink)+txt(222,22,'Observed',ink,'start')+line(373,16,414,16,green,5)+txt(426,22,'Expected',green,'start')
+for(let k of [0,3,6,9,12])s+=line(46,Y(k),618,Y(k),gray,1)+txt(20,Y(k)+6,k)
+for(let j=0;j<100;j++)s+=line(X(j/20),Y(M(j/20)),X((j+1)/20),Y(M((j+1)/20)),green,4)
+s+=line(X(4),Y(M(4)),X(5),Y(M(5)),green,4,'7 7')
+;[4,6,5,8,8].forEach((v,i)=>s+=dot(X(i),Y(v),10,'white')+dot(X(i),Y(v),7,ink)+txt(X(i),270,'Year '+(i+1)))
+$('trendPlot').innerHTML=s+dot(X(5),Y(M(5)),10,green)+dot(X(5),Y(M(5)),5,'white')+txt(X(5),Y(M(5))-17,M(5).toFixed(1),green)+txt(X(5),270,'Now',green)
+$('trendNote').innerHTML=on?'The fitted average rises by about <b>18% each year</b>. Follow the dotted line to this week and we expect <b>9.9 cases</b>.':'The model assumes the same average every year. Add the five counts and divide by five. That gives <b>31 ÷ 5 = 6.2 cases</b> for this week.'
+press($('flat'),!on);press($('slope'),on)}
+$('flat').onclick=()=>trend(false);$('slope').onclick=()=>trend(true);trend(true)
+$('hook').innerHTML=[18,23].map((q,i)=>{
+let y=52+80*i,x=124+15*q,c=i?green:red
+return txt(0,y+6,i?'Noisier':'Quiet') .replace('middle','start')+line(124,y,541,y,gray,9)+line(124,y,x,y,'#8bdac8',9)+line(x,y-17,x,y+17)+txt(x,y+38,'limit '+q)+dot(274,y,7,green)+txt(274,y-18,'mean 10',green)+dot(439,y,10,c)+txt(439,y-18,'21',c)+txt(590,y+6,i?'No alert':'Alert!',c)
+}).join('')
+function calendar(w){
+let s=''
+for(let i=0;i<5;i++){
+let y=8+34*i;s+=txt(2,y+17,'Year '+(i+1),ink,'start')
+for(let j=0;j<52;j++){
+let gap=i==4&&j>=26,match=j<7
+s+=rect(90+10*j,y,9,22,gap?'#e7e8eb':match?green:w?['#a8c1ea','#d4e2f8'][Math.floor((j-7)/5)%2]:'#f0f1f3')
+}}
+$('history').innerHTML=s+txt(125,201,'Same season',green)+txt(303,201,w?'Other groups':'Unused')+txt(473,201,'26-week gap')+txt(632,201,'Now',red,'end')+dot(622,155,8,red)
+press($('wide'),w);press($('narrow'),!w)
+$('explain').textContent=w?'Green weeks set the level for this season. Blue groups help estimate the shared trend and variability.':'Only the seven green weeks in each year enter the fit. That’s 35 weeks in total.'}
+$('wide').onclick=()=>calendar(true);$('narrow').onclick=()=>calendar(false);calendar(true)
+let reduced=false
+function fit(){
+let m=reduced?94/9.1:13,Y=n=>204-4.4*n,s=''
+for(let k of [0,20,40])s+=line(45,Y(k),625,Y(k),'#e1e6ed')+txt(20,Y(k)+6,k)
+;[9,11,8,12,40,9,11,10,8,12].forEach((n,i)=>{let x=74+i*55;s+=line(x,204,x,Y(n),gray,3)+dot(x,Y(n),i==4?(reduced?5:13):8,i==4?red:ink)})
+$('fit').innerHTML=s+txt(323,35,'40 cases',red,'start')+line(45,Y(m),625,Y(m),green,3,'7 4')+txt(620,Y(m)-15,'Mean '+m.toFixed(1),green,'end')+txt(330,233,'Ten weeks from one seasonal group')
+$('weight').textContent=reduced?'Restore equal weights':'Give the spike less weight'
+$('effect').textContent=reduced?'The spike still counts, but at one-tenth weight the mean drops to 10.3.':'Nine weeks average 10. One week with 40 pulls the overall mean up to 13.'}
+$('weight').onclick=()=>{reduced=!reduced;fit()};fit()
+let phi=2
+function draw(){
+let n=+$('cases').value,p=phi==1?Math.exp(-10):phi**(-10/(phi-1)),cum=0,q=-1,s='',X=k=>55+16*k
+for(let k=0;k<=35;k++){
+cum+=p;if(q<0&&cum>=.99)q=k
+s+=rect(X(k)-7,218-1320*p,14,1320*p,q>=0&&k>q?red:'#62c8b7')
+if(k%5==0)s+=txt(X(k),244,k)
+p*=(10+k*(phi-1))/(phi*(k+1))
+}
+let alert=n>q,c=alert?red:ink,x=X(q)+8
+$('dist').innerHTML=txt(4,23,'Probability',ink,'start')+txt(4,91,'10% ',ink,'start')+line(48,86,627,86,gray,1,'4 4')+s+line(46,219,630,219)+txt(330,271,'Weekly cases')+line(x,61,x,219,ink,2,'5 4')+txt(x,24,'Limit '+q)+line(X(n),66,X(n),219,c,3)+dot(X(n),66,6,c)+txt(Math.max(72,Math.min(572,X(n))),53,'Seen '+n,c)
+$('num').value=n;$('answer').style.background=alert?'#ffe1e6':'#d7f4ec'
+$('answer').textContent=alert?'Alert! '+n+' exceeds '+q+'.':'No alert. '+n+(n==q?' equals ':' is below ')+q+'.'
+$('tail').textContent='Mean 10  ·  Variance '+10*phi+'  ·  First alert at '+(q+1)+' cases.'
+document.querySelectorAll('#choices button').forEach(b=>press(b,+b.textContent==phi))}
+document.querySelectorAll('#choices button').forEach(b=>b.onclick=()=>{phi=+b.textContent;draw()});$('cases').oninput=draw;draw()
+</script></html>

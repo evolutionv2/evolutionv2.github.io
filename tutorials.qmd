@@ -4,6 +4,13 @@ toc: false
 description: Hands-on materials from the UNITED4Surveillance outbreak detection training and the Signal Detection Tool documentation.
 ---
 
+## Interactive guides to outbreak detection
+
+1. [EARS C1](tutorials/ears-c1.html)
+2. [CUSUM](tutorials/cusum.html)
+3. [Farrington Flexible](tutorials/farrington-flexible.html)
+4. [Multiseasonal GLM vs. Farrington Flexible](tutorials/multiseasonal-vs-farrington.html)
+
 ## Signal detection practical
 
 Start with the [Outbreak Detection practical](https://github.com/United4Surveillance/outbreak_detection_training/blob/main/practical.Rmd). Fit a baseline to historical counts, hold out the last observation and calculate a Poisson threshold. The later exercises extend the model and use the Signal Detection Tool to investigate a German outbreak.

@@ -1,0 +1,105 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>EARS C1 • Two days, one alert</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192945;background:#faf9f3;font:18px/1.48 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:36px 20px}h1,h2{letter-spacing:-.045em;line-height:1.08;margin:16px 0}h1{font-size:clamp(42px,8vw,72px)}h2{font-size:clamp(29px,5vw,41px)}small,b,button{font-weight:750}small{font-size:13px;letter-spacing:1.6px;color:#086962}em{font-style:normal;background:linear-gradient(transparent 62%,#ffe279 62%)}section,header{padding:27px 0;border-bottom:2px dashed #c9cbd0}header{padding-top:0}svg{display:block;width:100%;margin:16px 0;overflow:visible}svg text{font:650 16px system-ui;fill:#192945}figure{margin:20px 0;padding:14px;background:white;border:2px solid;border-radius:20px;box-shadow:4px 5px #192945}button{font-size:16px;background:white;color:inherit;border:2px solid;border-radius:22px;padding:8px 15px;cursor:pointer}button[aria-pressed=true]{background:#192945;color:white;border-color:#192945}label{display:flex;align-items:center;gap:12px;font-weight:700;flex-wrap:wrap}input{flex:1;min-width:110px;accent-color:#b82b49}aside{background:#d7f4ec;padding:14px 18px;border-radius:12px;font-weight:650}summary{cursor:pointer;font-weight:700}details,footer,figcaption{font-size:16px;margin:17px 0}a{color:#086962}code{overflow-wrap:anywhere}p{margin:13px 0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#answer{margin-top:16px} @media(max-width:550px){body{font-size:17px}figure{padding:9px}svg text{font-size:21px}main{padding:22px 15px}button{font-size:14px;padding:8px 11px}}
+</style>
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center}.pair svg{margin:0}.hot{color:#b82b49}.cool{color:#086962}.math{font-weight:750;text-align:center;font-size:clamp(20px,4vw,30px);margin:14px 0}output{color:#b82b49}svg text{font-size:17px} .pair text{font-size:15px}button:hover{background:#fff2b6}#result{margin-top:15px} @media(max-width:540px){.pair{grid-template-columns:1fr}.pair svg{max-height:140px}svg text{font-size:20px}}@media print{figure,aside{break-inside:avoid}button,input{display:none}}
+</style>
+<style>
+html{font-size:17px;--paper:#fff;--ink:#131313;--text:#171717;--line:#c8c8c8}
+html.dark{--paper:#101010;--ink:#f2f2f2;--text:#eee;--line:#484848}
+body{background:var(--paper);color:var(--text);font:1rem/1.65 "Segoe UI","Helvetica Neue",Arial,sans-serif}
+.site-return{padding:17px 0;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.site-return a,footer a,details a{color:inherit;text-underline-offset:4px}
+.site-return a{font-size:.94rem;font-weight:550;text-decoration:none}
+.site-return a:hover{text-decoration:underline}
+main{padding-top:0}
+main :is(h1,h2,h3):not(figure *, .box *, article *){font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;color:var(--ink);line-height:1.13;overflow-wrap:anywhere}
+main h1{font-size:clamp(2.45rem,5vw,3.8rem)}
+main h2{font-size:2rem}
+main :is(h1,h2) :is(mark,em,span){background:none;color:inherit;padding:0}
+main>header>small,main>small,section>small,main>header:not(:has(h1)){font:bold .75rem/1.3 monospace;text-transform:uppercase;letter-spacing:.105em;color:var(--ink)}
+main>header,main>section{border-color:var(--line);border-width:1px}
+main>header:has(h1),main>header:has(h1)~section{border-bottom-style:solid}
+figure,.box,article{font:18px/1.48 system-ui,sans-serif;color:#192945}
+aside,.eq,.tag,#read,.formulas,mark{color:#192945}
+.dark main>details{background:var(--paper);color:var(--text)}
+.dark main>details a{color:var(--ink)}
+.dark :is(p,div) em:not(figure *,aside *){background:#ffe485;color:#171717}
+@media(max-width:550px){figure,.box,article{font-size:17px}main h1{font-size:clamp(2rem,10vw,2.45rem)}}
+</style>
+<script>try{document.documentElement.classList.toggle('dark',localStorage.getItem('quarto-color-scheme')==='alternate')}catch{}</script>
+<main><div class="site-return"><a href="../tutorials.html">← Back to Tutorials</a></div><header><small>EARS C1 &nbsp; / &nbsp; OUTBREAK DETECTION</small>
+<h1>15 cases. Twice.<br>Why just <em>one alert?</em></h1>
+<p>On Monday, a clinic reports <b>15 cases</b> and the alarm goes off. On Tuesday, it reports <b>another 15</b>. Silence. Did someone unplug the alarm?</p>
+<figure><div class=pair><div><b>Monday &nbsp; · &nbsp; <span class=hot>Alert!</span></b><svg id=mon viewBox="0 0 300 154"></svg></div><div><b>Tuesday &nbsp; · &nbsp; <span class=cool>No alert</span></b><svg id=tue viewBox="0 0 300 154"></svg></div></div>
+<figcaption>The pink bar stays put. The dashed line moves. Let’s find out what pushed it up.</figcaption></figure>
+<p>C1 is a simple rule from the <b>Early Aberration Reporting System</b> (EARS). It asks how unusual today’s count looks compared with the last seven days.</p></header>
+<section><small>01 &nbsp; / &nbsp; THE BASELINE</small><h2>Cover up Monday’s count.</h2>
+<p>Imagine it’s Monday morning. We have seven complete days, from last Monday through Sunday. What would be a typical count today?</p>
+<figure><svg id=week viewBox="0 0 540 212"></svg><div class=math>70 cases ÷ 7 days = <em>10 per day</em></div><figcaption>Those seven teal bars form the baseline. Today gets a separate spot because it’s the day we’re testing.</figcaption></figure>
+<p>So 15 would be five above average. Is five a big jump? That depends on how much the counts usually vary.</p></section>
+<section><small>02 &nbsp; / &nbsp; THE SPREAD</small><h2>How big is a typical wiggle?</h2>
+<p>Subtract 10 from each count. Now we can see how far each day landed above or below the mean.</p>
+<figure><svg id=dev viewBox="0 0 540 172"></svg><div class=row><button id=diff>Show differences</button><button id=sq>Square them</button></div><figcaption id=why aria-live=polite></figcaption></figure>
+<p>Six days are one case away from the mean. One day lands right on it. The squared differences add up to six.</p>
+<div class=math>Sample SD = √(6 ÷ 6) = <em>1 case</em></div>
+<details><summary>Why divide by six when we have seven days?</summary><p>We used these same seven numbers to estimate the mean. Their differences from that mean must sum to zero. Once we know six differences, the seventh is fixed. That leaves six degrees of freedom, so the sample variance uses 7 − 1 in the denominator. The square root brings us back to cases.</p></details></section>
+<section><small>03 &nbsp; / &nbsp; THE RULE</small><h2>Take three steps above the mean.</h2>
+<p>Each step is one standard deviation (SD). Start at 10 and take three steps of size 1. That puts the alert threshold at <b>13</b>.</p>
+<figure><svg id=ruler viewBox="0 0 540 146"></svg>
+<label for=count>Today’s cases <input id=count type=range min=8 max=18 value=15><output id=num>15</output></label>
+<aside id=result aria-live=polite></aside>
+<figcaption>Try 13, then 14. C1 signals only when the count is <b>strictly above</b> the threshold.</figcaption></figure>
+<p>Back to our clinic. Monday’s 15 is <b>five SDs</b> above the mean. That clears the three-SD threshold easily.</p></section>
+<section><small>04 &nbsp; / &nbsp; THE MOVING WINDOW</small><h2>Now it’s Tuesday. What changed?</h2>
+<p>Before you switch days, make a prediction. What happens when Monday’s 15 becomes part of the seven-day baseline?</p>
+<figure><div class=row><button id=first>Test Monday</button><button id=second>Test Tuesday →</button></div>
+<svg id=move viewBox="0 0 540 260"></svg><div id=calc class=math></div><aside id=verdict aria-live=polite></aside><figcaption>Teal marks the seven baseline days. Pink marks the day being tested. The dashed line is the threshold. Calculations use unrounded values.</figcaption></figure>
+<p>On Tuesday, the oldest 9 drops out and Monday’s 15 comes in. The average rises a little. The SD <b>more than doubles</b>. Three bigger steps from a higher starting point put the threshold above 15.</p>
+<aside>Yesterday’s surprise is part of today’s definition of “usual.” That’s how C1 can go quiet while counts are still elevated.</aside></section>
+<section><small>05 &nbsp; / &nbsp; QUICK CHECK</small><h2>What if the week was noisier?</h2>
+<p>Another clinic also averages 10 cases a day, but its SD is 2. Today it reports 15. Would C1 signal?</p>
+<figure><svg id=quiz viewBox="0 0 540 202"></svg><div class=row><button id=yes>Yes</button><button id=no>No</button></div><div id=answer aria-live=polite></div></figure>
+<h2>The whole algorithm in one line</h2><div class=math>Alert if <em>today &gt; mean + 3 × SD</em></div>
+<p>Use the previous seven days for both the mean and the sample SD. Move forward one day and repeat. C1 can flag a sudden spike with very little history. A gradual increase can raise the threshold as it unfolds.</p>
+<p>An alert is a reason to investigate. A quiet Tuesday doesn’t resolve Monday’s signal.</p>
+<details><summary>What if all seven counts are identical?</summary><p>The SD is zero, so a standardized score would involve division by zero. Under the direct threshold rule shown here, any increase above the constant count triggers a signal. Check how your software handles zero or very small SDs before using C1 with sparse counts.</p></details></section>
+<footer>Illustrative daily counts. Classic three-SD rule. Sources include the <a href="https://stacks.cdc.gov/view/cdc/7815/cdc_7815_DS1.pdf">CDC comparison of detection methods</a> and the <a href="https://www.cdc.gov/mmwr/pdf/wk/mm54su01.pdf#page=126">MMWR description of baseline estimation</a>.</footer></main>
+<script>
+const $=id=>document.getElementById(id),ink='#192945',pink='#b82b49',green='#086962',teal='#65cdbb',grey='#e1e5eb',gold='#ffe279';
+const rect=(x,y,w,h,c,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>',
+line=(x,y,X,Y,c=ink,d='')=>'<path d="M'+x+' '+y+' L'+X+' '+Y+'" fill="none" stroke="'+c+'" stroke-width="2.3" stroke-dasharray="'+d+'"/>',
+txt=(x,y,t,c=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" style="fill:'+c+'">'+t+'</text>';
+function draw(id,s,label){let el=$(id);el.innerHTML=s;el.setAttribute('role','img');el.setAttribute('aria-label',label)}
+function toggle(a,b,on){$(a).setAttribute('aria-pressed',!on);$(b).setAttribute('aria-pressed',!!on)}
+const data=[9,11,9,10,11,9,11,15,15],days='Mon Tue Wed Thu Fri Sat Sun Mon Tue'.split(' ');
+function stats(i){let a=data.slice(i,i+7),m=a.reduce((x,y)=>x+y)/7,s=Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/6);return [m,s,m+3*s]}
+function bars(id,a,i,limit,small=false){
+let w=small?300:540,b=small?143:id=='move'?225:172,u=small?6.6:id=='move'?10:12,step=w/a.length,bw=step*.61,s='',test=i+7;
+a.forEach((v,j)=>{let x=step*(j+.5),active=j>=i&&j<test,c=active?teal:j==test?pink:grey;
+if(v===null)s+=rect(x-bw/2,b-105,bw,105,'#ffecf0')+txt(x,b-46,'?',pink);
+else{s+=rect(x-bw/2,b-v*u,bw,v*u,c);if(!small||j==test)s+=txt(x,b-v*u+(j==test?42:23),v,j==test?'white':ink)}
+if(!small)s+=txt(x,b+26,id=='quiz'&&j==7?'Now':days[j],j==test?pink:ink)
+});
+s+=line(1,b,w-1,b);
+if(limit){let y=b-u*limit;s+=line(0,y,w,y,ink,'6 4')+rect(1,y-24,small?51:76,23,gold)+txt(small?26:39,y-6,+limit.toFixed(2))}
+draw(id,s,a.map(v=>v??'unknown').join(', ')+(limit?' threshold '+limit.toFixed(2):''))}
+bars('mon',data.slice(0,8),0,13,true);bars('tue',data.slice(1),0,stats(1)[2],true);
+bars('week',[...data.slice(0,7),null],0);bars('quiz',[8,12,8,10,12,8,12,15],0);
+function deviations(q){toggle('diff','sq',q);let s=line(0,92,540,92);
+data.slice(0,7).forEach((v,j)=>{let x=39+j*77,d=q?(v-10)**2:v-10;s+=txt(x,22,v)+rect(x-19,d<0?92:d?48:89,38,d?44:6,d<0?'#bcb3f5':teal)+txt(x,d<0?160:d?81:121,d==1&&!q?'+1':d)});
+draw('dev',s,q?'Squared differences sum to six':'Differences from ten sum to zero');
+$('why').textContent=q?'Both (−1)² and (+1)² equal 1. Now every departure from 10 contributes to the total.':'The three −1s cancel the three +1s. That would make the spread look like zero! Try squaring the differences.'}
+$('diff').onclick=()=>deviations(false);$('sq').onclick=()=>deviations(true);deviations(false);
+function ruler(){let n=+$('count').value,x=v=>30+48*(v-8),s=rect(x(13),60,240,22,'#fde1e7')+line(30,71,510,71);
+for(let j=8;j<=18;j++)s+=line(x(j),65,x(j),78)+txt(x(j),101,j);
+for(let j=10;j<13;j++)s+='<path d="M'+x(j)+' 58 q24 -48 48 0" fill="none" stroke="'+green+'" stroke-width="3"/>'+txt(x(j)+24,27,'+1',green);
+s+=line(x(13),49,x(13),84,pink)+txt(x(10)-34,49,'mean',green)+txt(416,50,'alert zone',pink)+rect(x(n)-6,65,12,12,pink)+txt(x(n),130,'▲',pink);
+draw('ruler',s,'Mean 10, threshold 13, today '+n);$('num').value=n;$('result').textContent=n>13?n+' > 13. Alert!':n==13?'13 equals the threshold. No alert.':n+' < 13. No alert.'}
+$('count').oninput=ruler;ruler();
+function move(i){toggle('first','second',i);let [m,s,t]=stats(i);bars('move',data,i,t);$('calc').textContent=i?m.toFixed(2)+' + 3 × '+s.toFixed(2)+' ≈ '+t.toFixed(2):'10 + 3 × 1 = 13';$('verdict').textContent=i?'Tuesday • 15 is below '+t.toFixed(2)+'. No alert.':'Monday • 15 is above 13. Alert!'}
+$('first').onclick=()=>move(0);$('second').onclick=()=>move(1);move(0);
+function quiz(n){toggle('yes','no',n);bars('quiz',[8,12,8,10,12,8,12,15],0,16);$('answer').textContent=(n?'Exactly! ':'Almost! Each step now spans two cases. ')+'10 + 3 × 2 = 16. The count of 15 is only 2.5 SDs above average. No alert.'}
+$('yes').onclick=()=>quiz(false);$('no').onclick=()=>quiz(true);
+</script>

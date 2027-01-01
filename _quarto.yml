@@ -1,6 +1,6 @@
 project:
   type: website
-  resources: [alexander-ullrich.pdf, images/mark.svg]
+  resources: [alexander-ullrich.pdf, images/mark.svg, "tutorials/*.html"]
   pre-render: Rscript R/build.R
   render:
     - "*.qmd"

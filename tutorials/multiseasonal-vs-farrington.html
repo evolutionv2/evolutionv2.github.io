@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two ways to learn a season • Signal Detection Tool</title>
+<style>
+*{box-sizing:border-box}body{background:#faf9f3;color:#192945;margin:0;font:18px/1.53 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:30px 18px 80px}h1,h2{letter-spacing:-.045em;line-height:1.07;margin:15px 0}h1{font-size:clamp(43px,8vw,74px)}h2{font-size:clamp(30px,5vw,43px)}small,summary,label,strong{font-weight:750}small{font-size:13px;letter-spacing:1.6px}section{border-top:2px solid #dcdedb;margin-top:38px;padding-top:30px}figure{background:white;margin:20px 0;border:2px solid #192945;border-radius:20px;padding:clamp(12px,3vw,24px);box-shadow:4px 5px #192945}svg{display:block;width:100%;overflow:visible}svg text{font:600 16px system-ui;fill:#42526a}button{background:white;border:1.6px solid #192945;border-radius:20px;color:inherit;padding:8px 14px;cursor:pointer;font:bold 15px system-ui}button[aria-pressed=true]{color:white;background:#192945}input{width:100%;accent-color:#147870;margin:10px 0;cursor:pointer}label,.row{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:16px}.a,a{color:#00766d}.b{color:#8543ae}.r{color:#c13927}mark{background:#ffe485;color:inherit;padding:0 4px}details,footer,figcaption{font-size:16px}details{background:#efefe9;padding:14px;border-radius:10px;margin-top:18px}summary{cursor:pointer}.math{font:600 clamp(17px,3vw,23px)/1.6 Georgia;text-align:center;margin:15px auto}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.pair div{background:#e2f5ef;border-radius:12px;padding:12px;font-size:15px}.pair div+div{background:#f3eafa}.pair strong{display:block;font-size:26px}table{border-collapse:collapse;font-size:16px;width:100%;table-layout:fixed}td,th{text-align:left;vertical-align:top;padding:10px 5px;border-bottom:1px solid #c8cbd0;overflow-wrap:anywhere}th:first-child{width:23%}footer{margin-top:32px}code{overflow-wrap:anywhere} @media(max-width:540px){body{font-size:17px}table{font-size:14px}svg text{font-size:21px}.pair div{padding:9px}figure{margin-inline:-3px}}@media print{figure,details,tr{break-inside:avoid}*{print-color-adjust:exact}}
+
+main{max-width:920px}h1{font-size:clamp(38px,6vw,60px)}h2{font-size:clamp(25px,4vw,36px)}.pair div{color:#192945;padding:16px}.pair strong{font-size:18px}.eq{font:clamp(15px,2.4vw,21px)/1.5 Georgia,serif;margin:12px 0}.pair p{margin:8px 0}.metrics strong{font-size:28px;color:inherit}.metrics div:first-child{color:#00675e}.metrics div:last-child{color:#793a9d}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px 25px;margin:16px 0 4px}output{font-variant-numeric:tabular-nums}button{padding:9px 13px}#jump{background:#ffe485}#blocks,#compare{touch-action:pan-y;cursor:crosshair}#compare{margin-bottom:10px}.presets{display:flex;flex-wrap:wrap;gap:7px}.caption{font-size:16px;margin:12px 0}section{margin-top:24px;padding-top:20px}#diff{margin:10px 0}#compare svg text{font-size:18px}
+@media(max-width:620px){.formulas,.controls{grid-template-columns:1fr}.eq{font-size:18px}.pair div{padding:11px}.metrics strong{font-size:23px}#compare svg text{font-size:22px}.controls{gap:0}figure{padding:12px}main{padding-top:18px}}
+</style><style>
+html{font-size:17px;--paper:#fff;--ink:#131313;--text:#171717;--line:#c8c8c8}
+html.dark{--paper:#101010;--ink:#f2f2f2;--text:#eee;--line:#484848}
+body{background:var(--paper);color:var(--text);font:1rem/1.65 "Segoe UI","Helvetica Neue",Arial,sans-serif}
+.site-return{padding:17px 0;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.site-return a,footer a,details a{color:inherit;text-underline-offset:4px}
+.site-return a{font-size:.94rem;font-weight:550;text-decoration:none}
+.site-return a:hover{text-decoration:underline}
+main{padding-top:0}
+main :is(h1,h2,h3):not(figure *, .box *, article *){font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;color:var(--ink);line-height:1.13;overflow-wrap:anywhere}
+main h1{font-size:clamp(2.45rem,5vw,3.8rem)}
+main h2{font-size:2rem}
+main :is(h1,h2) :is(mark,em,span){background:none;color:inherit;padding:0}
+main>header>small,main>small,section>small,main>header:not(:has(h1)){font:bold .75rem/1.3 monospace;text-transform:uppercase;letter-spacing:.105em;color:var(--ink)}
+main>header,main>section{border-color:var(--line);border-width:1px}
+main>header:has(h1),main>header:has(h1)~section{border-bottom-style:solid}
+figure,.box,article{font:18px/1.53 system-ui,sans-serif;color:#192945}
+aside,.eq,.tag,#read,.formulas,mark{color:#192945}
+.dark main>details{background:var(--paper);color:var(--text)}
+.dark main>details a{color:var(--ink)}
+.dark :is(p,div) em:not(figure *,aside *){background:#ffe485;color:#171717}
+@media(max-width:550px){figure,.box,article{font-size:17px}main h1{font-size:clamp(2rem,10vw,2.45rem)}}
+</style>
+<script>try{document.documentElement.classList.toggle('dark',localStorage.getItem('quarto-color-scheme')==='alternate')}catch{}</script>
+<main><div class="site-return"><a href="../tutorials.html">← Back to Tutorials</a></div><small>SIGNAL DETECTION TOOL &nbsp; / &nbsp; MODEL COMPARISON</small>
+<h1><span class=a>Multiseasonal GLM</span> vs.<br><span class=b>Farrington Flexible</span></h1>
+<p>Both regressions estimate the expected number of cases μₜ in week t. They share a log link and can include a time trend. What changes is <mark>how they represent the season.</mark></p>
+<div class="pair formulas">
+<div><strong class=a>Multiseasonal GLM</strong><div class=eq>log(μₜ) = β₀ + β₁t<br><span class=a>+ a₁ sin(ωt) + b₁ cos(ωt)<br>+ a₂ sin(2ωt) + b₂ cos(2ωt)</span></div>
+<p>With ω = 2π/52, the first pair makes one wave per year and the second makes two. The model learns their heights and timing from all weeks.</p></div>
+<div><strong class=b>Farrington Flexible</strong><div class=eq>log(μₜ) = β₀ + β₁t<br><span class=b>+ γ<sub>g(t | T)</sub></span></div>
+<p>For target week T, each historical week t belongs to one of ten groups. Each group gets a seasonal effect γ relative to a reference group. Moving T changes the groups.</p></div></div>
+<section><small>01 &nbsp; / &nbsp; SEASONALITY</small><h2>Move the target week</h2>
+<p>Follow the black line. The teal curve stays in place as you move along it. The purple group moves with you.</p>
+<figure><label for=week>Target week <output id=wout></output></label><input id=week type=range min=1 max=52 value=12>
+<div id=blocks></div><figcaption id=groupNote></figcaption></figure>
+<p class=caption>Each row represents one 52-week year. The curve shows the fitted seasonal pattern from the example below. The coloured blocks show group membership. Their height carries no numerical meaning.</p></section>
+<section><small>02 &nbsp; / &nbsp; PREDICTIONS</small><h2>When do the predictions disagree?</h2>
+<p>Each grey dot averages five simulated years for one calendar week. Start with broad peaks, then add a short peak that returns every year. Try moving it into a quiet part of the season.</p>
+<figure><div class=presets><button id=smooth>Broad peaks</button><button id=sharp>Sharp spring peak</button><button id=third>Third peak</button></div>
+<div class=controls>
+<div><label for=heightIn>Extra cases at peak <output id=amount></output></label><input id=heightIn type=range min=0 max=100 value=24></div>
+<div><label for=widthIn>Peak width <output id=spanOut></output></label><input id=widthIn type=range min=1 max=14 value=3></div>
+<div><label for=centerIn>Peak week <output id=centerOut></output></label><input id=centerIn type=range min=1 max=52 value=12></div>
+<div><label for=second>Second harmonic <output id=secondOut></output></label><input id=second type=range min=0 max=80 value=38></div></div>
+<div class=row><b>Cases per week</b><span><b class=a>━ Harmonic</b> &nbsp; <b class=b>┄ Farrington</b></span></div>
+<div id=compare></div><label for=target>Inspect week <output id=tout></output></label><input id=target type=range min=1 max=52 value=12>
+<div class="pair metrics"><div>Multiseasonal GLM<strong id=hval></strong></div><div>Farrington Flexible<strong id=fval></strong></div></div>
+<figcaption id=diff></figcaption><button id=jump></button></figure>
+<p id=insight></p>
+<details open><summary>How to read this comparison</summary><p>We isolate seasonality by holding the trend at zero, using five complete 52-week years, equal weights and no exclusion gap. The teal curve is a fitted log-link count regression. Under these assumptions the purple prediction is the mean of the 35 observations in the target group. We shift the group and recalculate that mean for each week.</p>
+<p>The controls change the simulated data. Width is the full width at half the added peak’s maximum. The second harmonic controls the twice-yearly amplitude on the log scale. Both models refit to the same data.</p>
+These are simplified estimates of expected counts. Full SDT runs also handle recent weeks, trend selection and unusual observations. <a href="https://github.com/United4Surveillance/signal-detection-tool/blob/d3698394aca5e68eb1f43866418e147ff5870b3e/R/glm_algorithm.R">GLM code</a> · <a href="https://github.com/United4Surveillance/signal-detection-tool/blob/d3698394aca5e68eb1f43866418e147ff5870b3e/R/farrington_flexible.R">Farrington settings</a></details></section></main>
+<script>
+const $=id=>document.getElementById(id),put=(id,v)=>$(id).innerHTML=v,N=(n,f)=>Array.from({length:n},(_,i)=>f(i)),A='#00766d',B='#8543ae',C='#ad5900',D='#192945',R='#c13927',G='#dfe6ea',w=Math.PI/26,{exp,cos,sin}=Math,sum=x=>x.reduce((a,b)=>a+b,0)
+const line=(x,y,u,v,c=G,k=1)=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+k+'"/>',txt=(x,y,v,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+v+'</text>',dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',rect=(x,y,b,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+b+'" height="'+h+'" rx="2" fill="'+c+'"/>'
+function svg(id,s,h=250){put(id,'<svg role="img" aria-label="'+({history:'Three years of expected counts',waves:'Seasonal contributions on the log scale',combined:'Combined weekly mean',blocks:'Harmonic curve and seasonal groups on the same calendar',compare:'Fitted means and simulated weekly averages',alarm:'Count probabilities and observed count'})[id]+'" viewBox="0 0 640 '+h+'">'+s+'</svg>')}
+function plot(id,series,max,n=52,min=0,obs=null,t=null){
+let X=i=>48+562*i/(n-1),Y=y=>207-180*(y-min)/(max-min),s=''
+for(let y of [min,(min+max)/2,max])s+=line(48,Y(y),610,Y(y))+txt(39,Y(y)+6,y,'end')
+for(let i of n==52?[0,12,25,38,51]:[25,77,129])s+=txt(X(i),236,n==52?'W'+(i+1):'Year '+(1+Math.floor(i/52)))
+if(obs)obs.forEach((v,i)=>s+=dot(X(i),Y(v),'#939eac',4))
+if(t!=null)s+=line(X(t),17,X(t),207,D,1.6)
+for(let [f,c] of series){s+='<polyline stroke="'+c+'" stroke-dasharray="'+(c===B?'9 5':'none')+'" stroke-width="4" fill="none" stroke-linejoin="round" points="'+N(n,i=>X(i)+','+Y(f(i))).join(' ')+'"/>';if(t!=null)s+=dot(X(t),Y(f(t)),c,7)}
+svg(id,s)}
+const pressed=(id,b)=>$(id).setAttribute('aria-pressed',b)
+let seed=72,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+function poisson(m){let k=0,u=rand();while(u>exp(-m)){k++;u*=rand()}return k}
+const base=N(52,i=>sum(N(5,()=>poisson(14*exp(.39*cos(w*(i-11))+.38*cos(2*w*(i-11))))))/5);
+function fit(y){let X=N(52,i=>[1,cos(w*i),sin(w*i),cos(2*w*i),sin(2*w*i)]),b=[Math.log(sum(y)/52),0,0,0,0],means=()=>X.map(x=>exp(sum(x.map((v,j)=>v*b[j]))))
+for(let k=0;k<10;k++){let m=means(),H=N(5,j=>N(6,l=>sum(X.map((x,i)=>x[j]*(l===5?y[i]-m[i]:m[i]*x[l])))))
+for(let j=0;j<5;j++){let v=H[j][j];H[j]=H[j].map(z=>z/v);for(let l=0;l<5;l++)if(l!==j)H[l]=H[l].map((z,i)=>z-H[l][j]*H[j][i])}
+b=b.map((v,i)=>v+H[i][5])}return means()}
+
+let y,h,f,best,t=11,high
+const pars=['heightIn','widthIn','centerIn','second'],presets={smooth:[0,3,12,38],sharp:[24,3,12,38],third:[75,5,26,38]}
+function refit(){
+let v=pars.map(id=>+$(id).value),[amp,width,center,second]=v
+for(let [id,p] of Object.entries(presets))pressed(id,p.every((x,j)=>v[j]===x))
+put('amount',amp);put('spanOut',width+(width===1?' week':' weeks'));put('centerOut',center);put('secondOut',(second/100).toFixed(2))
+y=base.map((b,i)=>{let d=Math.abs(i+1-center);d=Math.min(d,52-d)
+return Math.round(5*(b*exp((second/100-.38)*cos(2*w*(i-11)))+amp*exp(-4*Math.log(2)*(d/width)**2)))/5})
+h=fit(y);f=N(52,i=>sum(N(7,j=>y[(i+j+49)%52]))/7)
+best=h.reduce((a,x,i)=>Math.abs(x-f[i])>Math.abs(h[a]-f[a])?i:a,0)
+high=Math.ceil(Math.max(...y,...h)/10)*10
+put('jump','Largest gap · W'+(best+1)+' · '+Math.abs(h[best]-f[best]).toFixed(1)+' cases →')
+put('insight',amp===0?'With broad peaks, both methods can follow the same seasonal pattern. Try the third peak to see what the two waves miss.':'The harmonic regression reshapes the whole year to accommodate the extra peak. The seven-week group spreads its effect locally. Move the inspection line across the peak and watch where the curves cross.')
+inspect(t)}
+function inspect(i){
+t=i;$('week').value=$('target').value=t+1;put('wout',t+1);put('tout',t+1)
+let X=j=>78+10.5*j,top=Math.max(...h),bottom=Math.min(...h),Y=(j,r)=>r+44-38*(h[j]-bottom)/(top-bottom),s=txt(11,24,'Multiseasonal GLM','start')
+for(let k=0;k<3;k++){
+let r=36+53*k
+s+=txt(59,r+29,'Y−'+(k+1),'end')+line(73,r+44,619,r+44)
+s+='<polyline stroke="'+A+'" stroke-width="3.5" fill="none" points="'+h.map((v,j)=>X(j)+','+Y(j,r)).join(' ')+'"/>'
+}
+s+=txt(11,227,'Farrington Flexible','start')
+for(let k=0;k<3;k++){let r=244+38*k;s+=txt(59,r+21,'Y−'+(k+1),'end')
+for(let j=0;j<52;j++){let u=(j-t+55)%52;s+=rect(X(j)-4.9,r,9.8,29,u<7?B:['#bcc7db','#e4e9f1'][Math.floor((u-7)/5)%2])}}
+s+=line(X(t),32,X(t),190,D,2)+line(X(t),237,X(t),355,D,2)
+for(let k=0;k<3;k++)s+=dot(X(t),Y(t,36+53*k),D,6)+dot(X(t),Y(t,36+53*k),'white',2.5)
+for(let j of [0,12,25,38,51])s+=txt(X(j),379,'W'+(j+1))
+svg('blocks',s,392)
+put('groupNote','<b class=a>Week '+(t+1)+'</b> selects a point on the fitted curve. <b class=b>Weeks '+N(7,j=>(t+j+49)%52+1).join(', ')+'</b> share one seasonal effect in the Farrington fit. The other nine groups alternate in grey.')
+plot('compare',[[j=>h[j],A],[j=>f[j],B]],high,52,0,y,t)
+put('hval',h[t].toFixed(1));put('fval',f[t].toFixed(1))
+put('diff','Week '+(t+1)+' averaged <b>'+y[t].toFixed(1)+'</b> cases. The predictions differ by <b>'+Math.abs(h[t]-f[t]).toFixed(1)+' cases</b>.')}
+for(let id of pars)$(id).oninput=refit
+for(let [id,p] of Object.entries(presets))$(id).onclick=()=>{pars.forEach((key,j)=>$(key).value=p[j]);t=p[2]-1;refit()}
+for(let id of ['week','target'])$(id).oninput=()=>inspect(+$(id).value-1)
+for(let id of ['blocks','compare'])$(id).onclick=e=>{let b=$(id).getBoundingClientRect(),x=(e.clientX-b.left)*640/b.width;inspect(Math.max(0,Math.min(51,Math.round(id==='blocks'?(x-78)/10.5:(x-48)*51/562))))}
+$('jump').onclick=()=>inspect(best);refit()
+</script></html>

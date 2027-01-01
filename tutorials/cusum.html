@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CUSUM • When do 15 cases trigger an alarm?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#182941;font:17px/1.53 system-ui,sans-serif}main{max-width:950px;padding:24px;margin:auto}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header,small,.tag{font:bold 13px/1.5 monospace;letter-spacing:1px;text-transform:uppercase}header{border-bottom:2px solid;padding-bottom:14px}h1,h2,h3{line-height:1.09;letter-spacing:-.04em;margin:.4em 0}h1{font-size:clamp(39px,6.6vw,72px);max-width:810px}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:24px}p{max-width:730px;margin:12px 0 20px}section{margin:44px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.box{background:white;border:2px solid;border-radius:20px;padding:20px;box-shadow:3px 4px #182941}.red{color:#bd3528}.green,a{color:#007366}mark{color:inherit;background:linear-gradient(transparent 65%,#ffda63 65%)}svg{display:block;width:100%;font:bold 14px system-ui;fill:#182941}.eq{background:#e2f4ee;padding:14px;border-radius:10px;font:bold clamp(16px,2.4vw,22px)/1.6 monospace}.tag{display:inline-block;background:#ffda63;padding:4px 10px;border-radius:6px}button,select{background:white;border:1.6px solid #182941;color:inherit;padding:9px 13px;border-radius:10px;font:inherit;font-weight:650;cursor:pointer}button:hover,button.primary{background:#182941;color:white}button:disabled{opacity:.35}input{accent-color:#007366;vertical-align:middle}input[type=range]{width:100%}label{font-weight:600}output{color:#007366;font-family:monospace}#lab{padding:clamp(12px,3vw,26px)}#read{background:#fff1bc;padding:14px;border-radius:12px;margin:15px 0;font-variant-numeric:tabular-nums}summary{cursor:pointer;font-weight:bold}details{margin:18px 0}pre{background:#182941;color:#fff;padding:18px;border-radius:12px;overflow:auto;font-size:15px}footer{border-top:2px solid;padding:18px 0;font-size:14px}.mini{font-size:15px} @media(max-width:640px){.grid{grid-template-columns:1fr}main{padding:16px}.box{padding:15px}section{margin:30px 0}.row{gap:7px}button,select{font-size:15px}header{font-size:11px}}
+</style><style>
+html{font-size:17px;--paper:#fff;--ink:#131313;--text:#171717;--line:#c8c8c8}
+html.dark{--paper:#101010;--ink:#f2f2f2;--text:#eee;--line:#484848}
+body{background:var(--paper);color:var(--text);font:1rem/1.65 "Segoe UI","Helvetica Neue",Arial,sans-serif}
+.site-return{padding:17px 0;border-bottom:1px solid var(--line);margin-bottom:2rem}
+.site-return a,footer a,details a{color:inherit;text-underline-offset:4px}
+.site-return a{font-size:.94rem;font-weight:550;text-decoration:none}
+.site-return a:hover{text-decoration:underline}
+main{padding-top:0}
+main :is(h1,h2,h3):not(figure *, .box *, article *){font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em;color:var(--ink);line-height:1.13;overflow-wrap:anywhere}
+main h1{font-size:clamp(2.45rem,5vw,3.8rem)}
+main h2{font-size:2rem}
+main :is(h1,h2) :is(mark,em,span){background:none;color:inherit;padding:0}
+main>header>small,main>small,section>small,main>header:not(:has(h1)){font:bold .75rem/1.3 monospace;text-transform:uppercase;letter-spacing:.105em;color:var(--ink)}
+main>header,main>section{border-color:var(--line);border-width:1px}
+main>header:has(h1),main>header:has(h1)~section{border-bottom-style:solid}
+figure,.box,article{font:17px/1.53 system-ui,sans-serif;color:#182941}
+aside,.eq,.tag,#read,.formulas,mark{color:#182941}
+.dark main>details{background:var(--paper);color:var(--text)}
+.dark main>details a{color:var(--ink)}
+.dark :is(p,div) em:not(figure *,aside *){background:#ffe485;color:#171717}
+@media(max-width:550px){figure,.box,article{font-size:17px}main h1{font-size:clamp(2rem,10vw,2.45rem)}}
+</style>
+<script>try{document.documentElement.classList.toggle('dark',localStorage.getItem('quarto-color-scheme')==='alternate')}catch{}</script>
+<main><div class="site-return"><a href="../tutorials.html">← Back to Tutorials</a></div><header><span>Signal detection / CUSUM</span><span>R · surveillance</span></header>
+<h1>When do <mark>15 cases</mark> trigger an alarm?</h1>
+<p>Imagine we usually see <b>9 cases a week</b>. This week we see 15. Should we investigate? With CUSUM, the answer depends on what happened last week.</p>
+<div class="grid"><div class="box"><small class="green">A / One high week</small><div id="one"></div><h3>15 cases. No alarm.</h3>The score starts at zero and rises to <b>0.96</b>.</div><div class="box"><small class="red">B / Three high weeks</small><div id="three"></div><h3 class="red">15 cases. Alarm!</h3>The same increase happens three times. The score reaches <b>2.88</b>.</div></div>
+<section><span class="tag">01 / The weekly contribution</span><h2>How unusual is 15?</h2>
+<p>CUSUM stands for <b>cumulative sum</b>. Before we add anything up, we need a common scale. The standard option in R assumes Poisson counts. With an expected count of 9, the standard deviation is √9 = 3 cases.</p>
+<div class="box"><svg viewBox="0 0 360 105" role="img" aria-label="9 expected, 12 one standard deviation above, 15 two standard deviations above"><path d="M25 51H335" stroke="#182941" stroke-width="2"/><path d="M30 46Q105 -12 180 46Q255 -12 330 46" fill="none" stroke="#008679" stroke-width="2.5"/><g text-anchor="middle"><text x="105" y="39">+3</text><text x="255" y="39">+3</text><circle cx="30" cy="51" r="6"/><circle cx="180" cy="51" r="5"/><circle cx="330" cy="51" r="7" fill="#008679"/><text x="30" y="75">9</text><text x="180" y="75">12</text><text x="330" y="75">15</text><g font-size="11"><text x="30" y="95">Expected</text><text x="180" y="95">+1 SD</text><text x="330" y="95">+2 SD</text></g></g></svg>
+<div class="eq">z = (15 − 9) / √9 = 2</div>
+<p>Now subtract the reference value <b>k</b>. The package default is 1.04. Only a deviation larger than k makes the score grow.</p>
+<div class="eq">z − k = 2 − 1.04 = <span class="green">+0.96</span></div></div>
+<p>What if we saw 12? That’s still above average, but 1 − 1.04 = <b>−0.04</b>. The score would shrink a little, unless it was already zero.</p></section>
+<section><span class="tag">02 / The running total</span><h2>Keep the gains. Put a floor at zero.</h2><p>Start at zero. Each week, add the new contribution to the previous score. If the result is negative, set it to zero. That way, quiet weeks can’t build up a debt that hides a later increase.</p>
+<div class="box"><div class="eq">Cₜ = max(0, Cₜ₋₁ + zₜ − k)</div><div id="stairs"></div><b class="red">Alarm if Cₜ ≥ h.</b> The default decision boundary h is 2.26. Two weeks at 15 cases leave us just short. The third takes us over.</div>
+<p>Here’s the twist. The score boundary stays fixed, but the <b>number of cases needed for an alarm</b> falls from <b>19</b> to <b>17</b> to <b>14</b> as the score builds.</p></section>
+<section><span class="tag">03 / Try it</span><h2>What happens in week 6?</h2><p>Step forward once. The count drops from 15 to 14. Will the alarm stop? Then switch on reset and compare the same week.</p>
+<div class="box" id="lab"><div class="row"><select id="scenario" aria-label="Example series"><option>Persistent rise</option><option>Isolated peaks</option><option>One large spike</option></select><button id="defaults">Restore defaults</button></div>
+<div id="plot"></div><div class="row"><button id="prev">← Back</button><b id="week"></b><button class="primary" id="next">Next →</button></div><input id="time" type="range" min="1" max="10" value="5" aria-label="Week">
+<div id="read" aria-live="polite"></div>
+<div class="grid"><label>Reference k = <output id="ko"></output><input id="k" type="range" min=".2" max="2" step=".01" value="1.04"></label><label>Boundary h = <output id="ho"></output><input id="h" type="range" min=".5" max="5" step=".01" value="2.26"></label></div>
+<label><input type="checkbox" id="reset"> Reset score after each alarm</label>
+<p class="mini">By default, the full score carries forward after an alarm. With reset enabled, R records the alarm and sets the score to zero for the next week. The chart shows the score before reset and a dotted drop to zero.</p><p class="mini">Raise k to subtract more each week. Raise h to require more accumulated evidence. Changing a setting recalculates the entire series.</p>
+<details><summary>Where does the case threshold come from?</summary><p>Set the new score equal to h and solve for the count. Round up to a whole case and enforce a minimum of zero. For <code>trans = "standard"</code>, R reports this as <code>upperbound()</code>.</p><div class="eq">max(0, ⌈m + √m × (h + k − Cₜ₋₁)⌉)</div><p id="bound"></p></details></div></section>
+<section><span class="tag">04 / In R</span><h2>Run the same example</h2><p>This code follows the controls above. We supply the expected count <b>m = 9</b> directly. The first two weeks are monitored too.</p><pre id="code"></pre>
+<details><summary>How can I get the expected counts?</summary><p>With <code>m = NULL</code>, the package averages observations before the monitoring range. With <code>m = "glm"</code>, it fits a Poisson regression with a sine and cosine pair to that history and predicts seasonal expectations. Both need prior data. You can also supply one expected value per monitored week.</p><p>This lesson uses positive expectations and the standard Poisson transformation. For overdispersed counts, <code>trans = "pearsonNegBin"</code> uses √(m + αm²) as the denominator. Reassess k and h when changing the transformation.</p></details>
+<p><b>Takeaway.</b> A single large spike can trigger an alarm. So can several smaller increases that arrive close together. An alarm is a reason to investigate. Check the baseline and reporting patterns before interpreting it as an outbreak.</p></section>
+<footer>Illustrative weekly counts · One-sided CUSUM · <a href="https://surveillance.r-forge.r-project.org/pkgdown/reference/algo.cusum.html">R documentation</a> · <a href="https://github.com/cran/surveillance/blob/master/R/algo_cusum.R">Package source</a></footer></main>
+<script>
+const $=id=>document.getElementById(id), teal='#008679',red='#c73e30',ink='#182941',gray='#b3c4cf',F=x=>x.toFixed(2),txt=(x,y,s,c=ink,size=14)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'">'+s+'</text>',line=(x,y,u,v,c,d='')=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="2" stroke-dasharray="'+d+'"/>',bar=(x,y,w,h,c)=>'<rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+c+'"/>',svg=(h,s,label,w=360)=>'<svg role="img" aria-label="'+label+'" viewBox="0 0 '+w+' '+h+'">'+s+'</svg>';
+for(let a of [0,1]){let s='';(a?[15,15,15]:[9,9,15]).forEach((n,i)=>{let x=96+i*97;s+=bar(x,143-n*7,53,n*7,a&&i==2?red:n==15?teal:gray)+txt(x,135-n*7,n)+txt(x,163,'Week '+(i+1),ink,12)});$(a?'three':'one').innerHTML=svg(178,s+line(50,80,345,80,ink,'4 4')+txt(23,84,'9 avg',ink,12),a?'15 each week':'9, 9, 15 cases')}
+let stairs='';[.96,1.92,2.88].forEach((n,i)=>{let x=87+i*104;stairs+=bar(x,158-n*44,65,n*44,i==2?red:teal)+txt(x,151-n*44,F(n))+txt(x,176,'Week '+(i+1),ink,12)});$('stairs').innerHTML=svg(190,stairs+line(44,58.56,350,58.56,red,'5 4')+txt(21,62,'2.26',red,12),'Scores 0.96, 1.92 and 2.88 cross the boundary in week 3');
+const data=[[9,8,15,15,15,14,9,8,10,9],[9,15,9,15,9,15,9,15,9,9],[9,8,9,10,22,9,9,8,10,9]];
+function draw(){
+let a=data[$('scenario').selectedIndex],k=+$('k').value,h=+$('h').value,r=$('reset').checked,t=+$('time').value,c=0;
+let rows=a.map(n=>{let old=c,z=(n-9)/3,b=Math.max(0,Math.ceil(9+3*(h+k-old))),v=Math.max(0,old+(z-k)),alarm=v>=h;c=r&&alarm?0:v;return {old,z,b,v,alarm,c,n}});
+let q=rows[t-1],w=Math.max(350,$('plot').clientWidth),dx=(w-36)/10,X=i=>26+dx*(i+.5),M=Math.max(24,...rows.map(o=>o.b)),H=Math.max(4,h,...rows.map(o=>o.v)),Y=n=>153-104*n/M,Z=n=>317-100*n/H;
+let s=bar(X(t-1),33,dx*.92,293,'#fff2bf')+txt(49,22,'Cases')+txt(w-86,22,'– –  Alarm count',red,12)+txt(55,195,'Score')+txt(w-78,195,'– –  h = '+F(h),red,12)+line(24,153,w-6,153,gray)+line(24,317,w-6,317,gray)+line(24,Z(h),w-6,Z(h),red,'5 4');
+rows.forEach((o,i)=>{let x=X(i),col=i>=t?'#e1e8ed':o.alarm?red:teal;s+=bar(x,Y(o.n),dx*.58,153-Y(o.n),col)+txt(x,Y(o.n)-5,o.n,i>=t?gray:ink,12)+txt(x,341,i+1,ink,12);
+if(i<t){s+=line(x-dx*.42,Y(o.b),x+dx*.42,Y(o.b),red,'5 2');if(i)s+=line(X(i-1),Z(rows[i-1].c),x,Z(o.v),teal);s+='<circle cx="'+x+'" cy="'+Z(o.v)+'" r="5" fill="'+col+'"/>';if(o.alarm&&r)s+=line(x,Z(o.v),x,317,red,'3 3')+bar(x,314,7,7,ink)}});
+$('plot').innerHTML=svg(368,s+txt(w/2,361,'Monitoring week',ink,12),'Weekly counts and scores through week '+t,w);
+$('week').textContent='Week '+t+' / 10';$('prev').disabled=t==1;$('next').disabled=t==10;$('ko').value=F(k);$('ho').value=F(h);
+$('read').innerHTML='<b class="'+(q.alarm?'red':'green')+'">'+(q.alarm?'Alarm':'No alarm')+'</b> · '+q.n+' cases, '+q.b+' needed<br>Score = max(0, '+F(q.old)+' + ('+F(q.z)+' − '+F(k)+')) = <b>'+F(q.v)+'</b><br>Carry forward <b>'+F(q.c)+'</b>'+(r&&q.alarm?' after reset.':'.')+'<br><small>Rounded for display</small>';
+$('bound').textContent='Week '+t+' uses the previous score of '+F(q.old)+'. With m = 9, the alarm count is '+q.b+'.';
+$('code').textContent='library(surveillance)\n\nx <- c('+a.join(', ')+')\ns <- sts(observed = matrix(x, ncol = 1),\n         frequency = 52)\nfit <- cusum(s, control = list(\n  range = seq_along(x), m = 9,\n  trans = "standard",\n  k = '+F(k)+', h = '+F(h)+', reset = '+(r?'TRUE':'FALSE')+'\n))\n\ndata.frame(week = seq_along(x), cases = x,\n  needed = as.vector(upperbound(fit)),\n  alarm = as.vector(alarms(fit)))'}
+for(let id of ['time','k','h','reset','scenario'])$(id).oninput=draw;
+$('prev').onclick=()=>{$('time').stepDown();draw()};$('next').onclick=()=>{$('time').stepUp();draw()};$('defaults').onclick=()=>{$('scenario').selectedIndex=0;$('k').value=1.04;$('h').value=2.26;$('time').value=5;$('reset').checked=false;draw()};window.onresize=draw;draw()
+</script></html>
